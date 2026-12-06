@@ -167,7 +167,7 @@ $('ask').onclick=go;
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))go();});
 fetch('sources.json').then(r=>r.json()).then(j=>{SRC=j;const ul=$('liblist');const seen=new Set();Object.values(j).forEach(s=>{if(seen.has(s.title))return;seen.add(s.title);const li=document.createElement('li');li.textContent=s.title+' ('+s.ed+')';ul.appendChild(li);});});
 ui();
-try{const p=new URLSearchParams(location.search);const lq=p.get('lang');if(UI[lq]){L=lq;ui();}const qq=p.get('q');if(qq){$('q').value=qq.slice(0,400);go();}}catch(e){}
+try{const p=new URLSearchParams(location.search);const lq=p.get('lang');if(UI[lq]){L=lq;ui();}{const aq=new URLSearchParams(location.search).get('al');if(aq&&[...$('alang').options].some(o=>o.value===aq))$('alang').value=aq;}const qq=p.get('q');if(qq){$('q').value=qq.slice(0,400);go();}}catch(e){}
 const VT={te:{mic:'మాట్లాడండి',stop:'ఆపండి',lis:'వినండి',lstop:'ఆపు',nomic:'ఈ ఫోన్‌లో మైక్ అనుమతి లేదు లేదా పనిచేయడం లేదు.',nov:'ఈ ఫోన్‌లో ఈ భాషకు స్వరం లేదు. సమాధానం చదవండి.',hear:'వింటున్నాం...',tr:'అక్షరాలుగా మారుస్తున్నాం...',none:'ఏమీ వినబడలేదు. మళ్ళీ ప్రయత్నించండి.'},
 hi:{mic:'बोलिए',stop:'रुकिए',lis:'सुनिए',lstop:'रोकें',nomic:'इस फ़ोन पर माइक की अनुमति नहीं है या काम नहीं कर रहा।',nov:'इस फ़ोन पर इस भाषा की आवाज़ नहीं है। उत्तर पढ़ें।',hear:'सुन रहे हैं...',tr:'लिख रहे हैं...',none:'कुछ सुनाई नहीं दिया। फिर कोशिश करें।'},
 en:{mic:'Speak',stop:'Stop',lis:'Listen',lstop:'Stop',nomic:'Microphone is blocked or not working on this device.',nov:'This device has no voice for this language. Please read the answer.',hear:'Listening...',tr:'Converting to text...',none:'Heard nothing. Try again.'}};
