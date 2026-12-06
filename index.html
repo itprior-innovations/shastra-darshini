@@ -149,55 +149,119 @@ label.q[hidden]{display:none}#chat{position:relative;flex:1;overflow-y:auto;max-
 .vcs{margin-top:12px}.vcs h3{margin:0 0 6px;font-size:16px;color:var(--kum)}
 .typing:after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--kum);margin-left:6px;animation:pul 1s infinite}
 @media (min-width:700px){.bub{max-width:80%}}
-</style></head><body>
+
+/* ui pass 3 */
+header{padding:4px 12px}
+.hrow{min-height:48px}
+.om{font-size:26px;width:30px;text-align:center}
+h1{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--soft);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.hb[hidden]{display:none}.hb:hover,.hb[aria-expanded=true]{background:#00000010;color:var(--kum)}
+#gear{border:0}
+.plab{font-size:14px;color:var(--soft);margin:0 0 6px;font-weight:600}
+.langbar{display:flex;gap:0;margin:0;justify-content:center;border:1px solid var(--gold);border-radius:22px;overflow:hidden;width:100%;max-width:340px;flex-wrap:nowrap}
+.langbar button{flex:1;min-height:44px;border:0;border-radius:0;background:transparent;font-size:16px;padding:0 6px}
+.langbar button+button{border-left:1px solid var(--line)}
+.langbar button[aria-pressed=true]{background:var(--kum);color:#fff7e6}
+.panel .langbar{max-width:none;margin-bottom:12px}
+#chat{padding:8px 14px 16px}
+#chat.empty{display:flex;flex-direction:column;justify-content:center}
+.hero{max-width:520px;margin:0 auto;width:100%;text-align:center}
+.logo{font-family:'Noto Serif Devanagari',serif;font-size:56px;line-height:1;color:var(--kum);margin-bottom:8px}
+.hero .sub{font-size:17px;color:var(--ink);margin:0 auto 18px;max-width:30em;line-height:1.55}
+.hero .langbar{margin:0 auto 22px}
+.hero .ex{margin:0 0 8px;text-align:left;font-size:14px;font-weight:600;color:var(--soft);letter-spacing:.02em}
+.plist{display:flex;flex-direction:column;gap:8px}
+.plist button{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:14px;padding:10px 14px;font-size:17px;background:var(--paper);border:1px solid var(--line)}
+.plist button:after{content:'';flex:none;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b0822a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/18px no-repeat}
+.fine{font-size:14px;color:var(--soft);margin:16px auto 0;max-width:32em;line-height:1.5}
+.msg{margin:14px auto}
+.msg.bot .bub{background:none;border:0;padding:2px 0;border-radius:0}
+.msg.user .bub{border-radius:18px 18px 4px 18px;font-size:17px}
+.bub .answer p{font-size:17px;line-height:1.65;margin:0 0 12px}
+.bub .practical{border-radius:12px}
+.bub .status{color:var(--soft);font-size:16px}
+.acts2{display:flex;gap:4px;margin:4px 0 8px;margin-left:-8px}
+.ib{min-height:44px;padding:0 12px;border:0;background:transparent;color:var(--soft);font:inherit;font-size:15px;border-radius:22px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.ib:hover,.ib:active{background:#00000010;color:var(--kum)}
+.bub .fold{margin:0;border:0;border-top:1px solid var(--line);background:none;border-radius:0}
+.bub .fold>summary{min-height:48px;padding:6px 2px;font-size:16px;font-weight:600;color:var(--ink)}
+.bub .fold>summary:after{content:'';width:20px;height:20px;margin-left:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a6446' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/20px no-repeat;font-size:0;transition:transform .15s}
+.bub .fold[open]>summary:after{content:'';transform:rotate(180deg)}
+.bub .fold>.fb{padding:0 2px 14px}
+.bub .fold>summary small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.vcs{margin-top:6px;border-top:1px solid var(--line);padding-top:10px}
+.vcs h3{font-size:16px;color:var(--ink)}
+.vcs .vn{font-size:14px;color:var(--soft);margin:0 0 8px}
+.vrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:0 14px 8px;-webkit-overflow-scrolling:touch}
+.vrow .vc{flex:0 0 74%;max-width:300px;scroll-snap-align:start;margin:0;border-radius:12px;background:var(--paper)}
+.vrow .vc.play{flex-basis:100%;max-width:none}
+.vc .vt b{font-size:15px}.vc .vt small{font-size:13px}
+.fu{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.fu h3{font-size:14px;font-weight:600;color:var(--soft);margin:0 0 8px}
+.fu .chips{flex-direction:column;gap:8px}
+.fu .chips button{border-radius:14px;min-height:46px;font-size:16px;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fu .chips button:after{content:'';flex:none;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b0822a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/18px no-repeat}
+.retry{margin-top:10px;min-height:44px;padding:0 18px;border:1.5px solid var(--kum);background:transparent;color:var(--kum);font:inherit;font-size:16px;font-weight:700;border-radius:22px;cursor:pointer}
+.bar{align-items:flex-end;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.field{flex:1;display:flex;align-items:flex-end;background:#fffaf0;border:1.5px solid var(--gold);border-radius:26px;min-width:0}
+.field:focus-within{border-color:var(--kum);outline:3px solid #d27d2240}
+.field textarea{flex:1;min-width:0;border:0;background:transparent;outline:0;min-height:48px;border-radius:26px;padding:12px 4px 12px 16px}
+.field textarea:focus{outline:0}
+.bar .mic{border:0;background:transparent;color:var(--kum);min-width:48px;width:48px}
+.bar .mic.on{background:var(--kum);color:#fff7e6;width:auto;border-radius:24px;margin:2px}
+.bar .ask:disabled{background-color:#d9c9a6;opacity:1;cursor:default}
+.note,.vc small,.fu h3{font-size:14px}
+.fine{flex:none;font-size:13px;color:var(--soft);text-align:center;margin:0;padding:0 14px calc(8px + env(safe-area-inset-bottom));background:var(--paper);line-height:1.4}.bar{padding-bottom:4px}</style></head><body>
 <header>
-<div class="hrow"><div class="om" aria-hidden="true">ॐ</div><div class="ht"><h1 id="t_title">శాస్త్ర దర్శిని</h1></div><button id="gear" type="button" aria-label="Settings" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg></button></div>
-<div class="langbar" role="group" aria-label="Language"><button data-l="te" aria-pressed="true">తెలుగు</button><button data-l="hi" aria-pressed="false">हिन्दी</button><button data-l="en" aria-pressed="false">English</button></div>
+<div class="hrow"><div class="om" aria-hidden="true">ॐ</div><div class="ht"><h1 id="t_title"></h1></div><button class="hb" id="newc" type="button" aria-label="New chat" title="New chat" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="hb" id="gear" type="button" aria-label="Settings" title="Settings" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
 <div class="panel" id="panel" hidden>
+<div class="plab" id="t_pl">Language</div><div class="langbar" role="group" aria-label="Language"><button data-l="te" aria-pressed="true">తెలుగు</button><button data-l="hi" aria-pressed="false">हिन्दी</button><button data-l="en" aria-pressed="false">English</button></div>
 <div class="alang"><label for="alang" id="t_al">Answer language</label><select id="alang"><option value="">Same as my question</option><option value="Telugu">తెలుగు Telugu</option><option value="Hindi">हिन्दी Hindi</option><option value="English">English</option><option value="Tamil">தமிழ் Tamil</option><option value="Kannada">ಕನ್ನಡ Kannada</option><option value="Malayalam">മലയാളം Malayalam</option><option value="Marathi">मराठी Marathi</option><option value="Bengali">বাংলা Bengali</option><option value="Gujarati">ગુજરાતી Gujarati</option><option value="Punjabi">ਪੰਜਾਬੀ Punjabi</option><option value="Odia">ଓଡ଼ିଆ Odia</option><option value="Urdu">اردو Urdu</option><option value="Nepali">नेपाली Nepali</option><option value="Spanish">Español Spanish</option><option value="French">Français French</option><option value="German">Deutsch German</option><option value="Portuguese">Português Portuguese</option><option value="Italian">Italiano Italian</option><option value="Russian">Русский Russian</option><option value="Arabic">العربية Arabic</option><option value="Indonesian">Bahasa Indonesia Indonesian</option><option value="Japanese">日本語 Japanese</option><option value="Korean">한국어 Korean</option><option value="Chinese">中文 Chinese</option><option value="__other">Any other language (type its name)</option></select></div><input id="alang2" type="text" maxlength="30" placeholder="e.g. Swahili, Tagalog, Sinhala, Tibetan, Welsh" style="display:none;width:100%;min-height:44px;padding:0 10px;margin:0 0 8px;border:1.5px solid var(--gold);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;border-radius:4px">
 <div class="bgmrow"><button id="bgm" type="button" aria-pressed="false"></button> <button class="clear" id="clr" type="button">Clear</button></div>
 <details class="lib"><summary id="t_lib">Which texts this reads</summary><ul id="liblist"></ul></details>
 <div class="note" id="t_note"></div>
 </div>
 </header>
-<main id="chat" aria-live="polite">
-<div class="msg bot" id="welcome"><div class="bub"><p class="sub" id="t_sub"></p><div class="ex" id="t_ex">Examples</div><div class="chips" id="chips"></div></div></div>
+<main id="chat" class="empty" aria-live="polite">
+<section class="hero" id="welcome"><div class="logo" aria-hidden="true">ॐ</div><p class="sub" id="t_sub"></p><div class="langbar" role="group" aria-label="Language"><button data-l="te" aria-pressed="true">తెలుగు</button><button data-l="hi" aria-pressed="false">हिन्दी</button><button data-l="en" aria-pressed="false">English</button></div><div class="ex" id="t_ex"></div><div class="chips plist" id="chips"></div></section>
 <div id="out" hidden></div><label class="q" for="q" id="t_label" hidden></label><details class="more" id="more" hidden><summary id="t_more"></summary></details>
 </main>
 <div class="vmsg" id="vmsg" aria-live="polite"></div>
-<form class="bar" id="bar" onsubmit="return false"><textarea id="q" maxlength="400" rows="1" lang=""></textarea><button class="mic" id="mic" type="button" aria-label="Voice"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="miclab"></span></button><button class="ask" id="ask" type="button" aria-label="Send"></button></form>
+<form class="bar" id="bar" onsubmit="return false"><div class="field"><textarea id="q" maxlength="400" rows="1" lang=""></textarea><button class="mic" id="mic" type="button" aria-label="Voice input"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="miclab"></span></button></div><button class="ask" id="ask" type="button" aria-label="Send" disabled></button></form>
+<p class="fine" id="t_fine"></p>
 <script>
 const WORKER='https://dharma-guide.aisivendra.workers.dev';
 const UI={
-te:{title:'శాస్త్ర దర్శిని',sub:'శాస్త్రాల నుంచి మీ ధర్మ సందేహానికి సమాధానం',label:'మీ ప్రశ్న',ask:'అడగండి',clear:'తుడిచివేయి',ex:'ఉదాహరణలు',lib:'ఈ సేవ ఏ గ్రంథాలను చదువుతుంది',
+te:{title:'శాస్త్ర దర్శిని',sub:'ధర్మ సందేహం అడగండి. సమాధానం వేదాలు, ఉపనిషత్తులు, పురాణాలు, రామాయణం, మహాభారతం, గీత, మనుస్మృతి నుంచి మాత్రమే, పుస్తకం పేరుతో.',label:'మీ ప్రశ్న',ask:'అడగండి',clear:'తుడిచివేయి',ex:'ఇలా అడగండి',fine:'పాత పబ్లిక్ డొమైన్ అనువాదాల నుంచి యంత్రం రాస్తుంది. ముఖ్య విషయాలకు పండితులను అడగండి.',lib:'ఈ సేవ ఏ గ్రంథాలను చదువుతుంది',
  ph:'మీ ప్రశ్న రాయండి...',
  chips:['ప్రహ్లాదుని కథ ఏమిటి?','ధర్మం అంటే ఏమిటి?','సత్యం గురించి మనుస్మృతి ఏమి చెబుతుంది?','కర్మ యోగం అంటే ఏమిటి?'],
  s1:'ప్రశ్నను అర్థం చేసుకుంటున్నాం...',s2:'గ్రంథాలలో వెతుకుతున్నాం...',s3:'గ్రంథ భాగాల నుంచి సమాధానం తయారవుతోంది...',ans:'సమాధానం',src:'ఆధారాలు (గ్రంథ భాగాలు)',
  nf:'ఈ ప్రశ్నకు సమాధానం మా గ్రంథాలలో కనబడలేదు.',nfh:'వేరే పదాలతో లేదా మరింత స్పష్టంగా అడగండి. క్రింది భాగాలు దగ్గరగా ఉన్నవి కానీ సమాధానం ఇవ్వవు.',busy:'ఇప్పుడు సేవ బిజీగా ఉంది. కొద్ది సేపటి తర్వాత మళ్లీ ప్రయత్నించండి.',err:'ఏదో తప్పు జరిగింది. మళ్లీ ప్రయత్నించండి.',
  note:'సమాధానాలు పాత ఆంగ్ల అనువాదాల (పబ్లిక్ డొమైన్) భాగాల నుంచి యంత్రం తయారు చేస్తుంది. స్కాన్ చేసిన పుస్తకాల్లో తప్పులు ఉండవచ్చు; అధ్యాయ సంఖ్య సుమారు మాత్రమే. ముఖ్యమైన నిర్ణయాలకు పండితులను సంప్రదించండి.'},
-hi:{title:'शास्त्र दर्शिनी',sub:'अपने धर्म-संदेह का उत्तर शास्त्रों से',label:'आपका प्रश्न',ask:'पूछें',clear:'मिटाएँ',ex:'उदाहरण',lib:'यह सेवा कौन से ग्रंथ पढ़ती है',
+hi:{title:'शास्त्र दर्शिनी',sub:'धर्म से जुड़ा प्रश्न पूछें। उत्तर केवल वेद, उपनिषद, पुराण, रामायण, महाभारत, गीता और मनुस्मृति से, पुस्तक के नाम के साथ।',label:'आपका प्रश्न',ask:'पूछें',clear:'मिटाएँ',ex:'ऐसे पूछें',fine:'पुराने सार्वजनिक अनुवादों से मशीन लिखती है। ज़रूरी बातों के लिए विद्वानों से पूछें।',lib:'यह सेवा कौन से ग्रंथ पढ़ती है',
  ph:'अपना प्रश्न लिखें...',
  chips:['प्रह्लाद की कथा क्या है?','धर्म का क्या अर्थ है?','मनुस्मृति सत्य के बारे में क्या कहती है?','कर्म योग क्या है?'],
  s1:'प्रश्न समझ रहे हैं...',s2:'ग्रंथों में खोज रहे हैं...',s3:'ग्रंथ के अंशों से उत्तर बन रहा है...',ans:'उत्तर',src:'आधार (ग्रंथ के अंश)',
  nf:'इस प्रश्न का उत्तर हमारे ग्रंथों में नहीं मिला।',nfh:'अलग शब्दों में या और स्पष्ट पूछें। नीचे के अंश निकट हैं पर उत्तर नहीं देते।',busy:'सेवा अभी व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।',err:'कुछ गड़बड़ हुई। फिर कोशिश करें।',
  note:'उत्तर पुराने अंग्रेज़ी अनुवादों (सार्वजनिक डोमेन) के अंशों से मशीन द्वारा बनते हैं। स्कैन की गई पुस्तकों में त्रुटियाँ हो सकती हैं; अध्याय संख्या लगभग है। महत्वपूर्ण निर्णयों के लिए विद्वानों से पूछें।'},
-en:{title:'Shastra Darshini',sub:'Ask a dharma question. Answers come from the shastras, with book names.',label:'Your question',ask:'Ask',clear:'Clear',ex:'Examples',lib:'Which texts this reads',
+en:{title:'Shastra Darshini',sub:'Ask about dharma. Answers come only from the Vedas, Upanishads, Puranas, Ramayana, Mahabharata, Gita and Manu Smriti, with the book named.',label:'Your question',ask:'Ask',clear:'Clear',ex:'Try asking',fine:'Written by a machine from old public-domain translations. Check important matters with a learned person.',lib:'Which texts this reads',
  ph:'Ask your question...',
  chips:['What is the story of Prahlada?','What does dharma mean?','What does Manu say about truthfulness?','What is karma yoga?'],
  s1:'Understanding the question...',s2:'Searching the texts...',s3:'Writing an answer from the passages...',ans:'Answer',src:'Sources (passages from the texts)',
  nf:'The answer to this was not found in the texts we have.',nfh:'Try different words or ask more plainly. The passages below are the closest ones but do not answer it.',busy:'The service is busy right now. Try again in a little while.',err:'Something went wrong. Try again.',
  note:'Answers are written by a machine from passages of old public-domain English translations. Scanned books can contain errors, and chapter labels are approximate. For important decisions, ask a learned person.'}
 };
-let L='te';
+let L='te';const PL={te:'భాష',hi:'भाषा',en:'Language'};const AC={te:{cp:'కాపీ',cd:'కాపీ అయింది',sh:'షేర్',rt:'మళ్ళీ ప్రయత్నించండి'},hi:{cp:'कॉपी',cd:'कॉपी हुआ',sh:'शेयर',rt:'फिर कोशिश करें'},en:{cp:'Copy',cd:'Copied',sh:'Share',rt:'Try again'}};
 const $=id=>document.getElementById(id);
 let SRC={};
 const MORE={te:'మరిన్ని ఎంపికలు',hi:'और विकल्प',en:'More options'};
-function ui(){const u=UI[L];document.documentElement.lang=L;$('t_title').textContent=u.title;$('t_sub').textContent=u.sub;$('t_label').textContent=u.label;$('ask').textContent=u.ask;$('clr').textContent=u.clear;$('t_ex').textContent=u.ex;$('t_lib').textContent=u.lib;$('t_more').textContent=MORE[L];$('q').placeholder=u.ph;if(typeof vlabels==='function')try{vlabels();}catch(e){}$('t_note').textContent=u.note;document.title=u.title+' | Shastra Darshini';
+function ui(){const u=UI[L];document.documentElement.lang=L;$('t_title').textContent=u.title;$('t_sub').textContent=u.sub;$('t_label').textContent=u.label;$('ask').textContent=u.ask;$('clr').textContent=u.clear;$('t_ex').textContent=u.ex;$('t_fine').textContent=u.fine;$('t_pl').textContent=PL[L];$('t_lib').textContent=u.lib;$('t_more').textContent=MORE[L];$('q').placeholder=u.ph;if(typeof vlabels==='function')try{vlabels();}catch(e){}$('t_note').textContent=u.note;document.title=u.title+' | Shastra Darshini';
  $('chips').innerHTML='';u.chips.slice(0,3).forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{$('q').value=c;go();};$('chips').appendChild(b);});
  document.querySelectorAll('.langbar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));}
 document.querySelectorAll('.langbar button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('sd-lang',L)}catch(e){};ui();});
 try{const s=localStorage.getItem('sd-lang');if(UI[s])L=s;}catch(e){}
-$('clr').onclick=()=>{[...$('chat').querySelectorAll('.msg:not(#welcome)')].forEach(n=>n.remove());$('q').value='';setV('');$('panel').hidden=true;$('gear').setAttribute('aria-expanded','false');$('chat').scrollTop=0;};
+$('clr').onclick=()=>{[...$('chat').querySelectorAll('.msg:not(#welcome)')].forEach(n=>n.remove());$('q').value='';setV('');$('panel').hidden=true;$('gear').setAttribute('aria-expanded','false');$('welcome').style.display='';$('chat').classList.add('empty');$('newc').hidden=true;$('chat').scrollTop=0;};$('newc').onclick=()=>$('clr').onclick();
 // ---- retrieval
 const STOP=new Set("a an the and or of to in on at by for with from as is are was were be been being it its this that these those he she they them his her their you we our your not but if then so than too very can could will would shall should may might must do does did have has had which who whom whose what when where why how there here into out up down over under again further once also such only own same just about against between through during before after above below said say says unto thee thou thy thine hath doth".split(' '));
 function stem(w){if(w.length>4&&w.endsWith('ies'))return w.slice(0,-3)+'y';if(w.length>3&&w.endsWith('s')&&!w.endsWith('ss'))return w.slice(0,-1);return w;}
@@ -221,7 +285,7 @@ let busy=false;
 async function post(path,body){const r=await fetch(WORKER+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});if(r.status===429)throw new Error('busy');if(!r.ok)throw new Error('err');return r.json();}
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
 async function go(){
-  if(busy)return;const q=$('q').value.trim();if(!q)return;const u=UI[L];busy=true;$('ask').disabled=true;addUser(q);$('q').value='';fit();const out=cur=addBot();
+  if(busy)return;const q=$('q').value.trim();if(!q)return;const u=UI[L];busy=true;$('ask').disabled=true;if(redo)redo=false;else addUser(q);$('q').value='';fit();const out=cur=addBot();
   const st=m=>{out.innerHTML='<div class="status typing">'+esc(m)+'</div>';scrollB(out);};
   try{
     if(!skipC&&q.split(/\s+/).length<=7){st(u.s1);let cr=null;try{cr=await post('/clarify',{q,ui:L,lang:AL()});}catch(e){}if(cr&&cr.clarify&&cr.questions&&cr.questions.length){showClar(q,cr.questions);return;}}
@@ -231,9 +295,9 @@ async function go(){
     st(u.s3);
     const a=await post('/answer',{q,language:(AL()||k.language),life:!!k.life,passages:ps.map(p=>({ref:(SRC[p.src]||{}).title+', '+p.loc,text:p.text}))});
     let h='';const c=CL[L];
-    if(a.found||a.life){lastLang=(AL()||k.language);lastAns=a.answer;h+='<div class="answer"><h2>'+esc(u.ans)+'</h2>'+a.answer.split(/\n\s*\n|\\n\\n/).filter(x=>x.trim()).map(x=>'<p>'+esc(x.trim())+'</p>').join('')+(a.partial?'<p class="partial">'+esc(CL[L].pa)+' '+esc(a.partial)+'</p>':'')+'<button class="listen" id="lis" type="button"></button></div>';
+    if(a.found||a.life){lastLang=(AL()||k.language);lastAns=a.answer;h+='<div class="answer">'+a.answer.split(/\n\s*\n|\\n\\n/).filter(x=>x.trim()).map(x=>'<p>'+esc(x.trim())+'</p>').join('')+(a.partial?'<p class="partial">'+esc(CL[L].pa)+' '+esc(a.partial)+'</p>':'')+'</div><div class="acts2"><button class="ib lis" type="button">'+ISP+'<span></span></button><button class="ib cpy" type="button">'+ICP+'<span>'+esc(AC[L].cp)+'</span></button>'+(navigator.share?'<button class="ib shr" type="button">'+ISH+'<span>'+esc(AC[L].sh)+'</span></button>':'')+'</div>';
       if(a.practical&&a.practical.length){h+='<div class="practical"><h3>'+esc(c.pr)+'</h3><ol>'+a.practical.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><small>'+esc(c.prn)+'</small></div>';}
-      if(a.followups&&a.followups.length){h+='<div class="fu"><h3>'+esc(c.fu)+'</h3><div class="chips" id="fuc">'+a.followups.map((f,i)=>'<button type="button" data-i="'+i+'">'+esc(f)+'</button>').join('')+'</div></div>';FU=a.followups;}
+      if(a.followups&&a.followups.length){h+='<div class="fu"><h3>'+esc(c.fu)+'</h3><div class="chips fuc">'+a.followups.map((f,i)=>'<button type="button" data-i="'+i+'">'+esc(f)+'</button>').join('')+'</div></div>';}
       if(a.modern){h+='<details class="fold"><summary>'+esc(c.mod)+'</summary><div class="fb"><p style="margin:0">'+esc(a.modern)+'</p><small style="display:block;color:var(--soft);margin-top:6px">'+esc(c.modn)+'</small></div></details>';}}
     else{h+='<div class="answer nf"><h2>'+esc(u.nf)+'</h2><p>'+esc(u.nfh)+'</p></div>';}
     const show=(a.found||a.life)?ps.map((p,i)=>[p,i+1]).filter(x=>a.cites.includes(x[1])):ps.map((p,i)=>[p,i+1]).slice(0,3);
@@ -242,16 +306,17 @@ async function go(){
     show.forEach(([p,n])=>{const s=SRC[p.src]||{title:p.src,ed:''};h+='<details class="card"><summary><span class="n">'+n+'</span><span class="ref">'+esc(s.title)+'<small>'+esc(s.ed)+' | '+esc(p.loc)+'</small></span></summary><div class="txt">'+esc(p.text)+'</div></details>';});
     h+='</div></details>';
     out.innerHTML=h;setV('');
-    scrollB(out);if(a.found)loadVideos(q,k.keywords,(AL()||k.language),out);if($('fuc'))$('fuc').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value=FU[+b.dataset.i];skipC=true;go();});if($('lis')){$('lis').onclick=()=>speak(lastAns);vlabels();}
-  }catch(e){cur.innerHTML='<div class="status">'+esc(e.message==='busy'?u.busy:u.err)+(location.search.includes('debug=1')?' ['+esc(String(e.message)+' '+String(e.stack||'').slice(0,300))+']':'')+'</div>';}
-  finally{busy=false;$('ask').disabled=false;}
+    scrollB(out);if(a.found)loadVideos(q,k.keywords,(AL()||k.language),out);const fus=a.followups||[];const fb=out.querySelector('.fuc');if(fb)fb.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value=fus[+b.dataset.i];skipC=true;go();});const al=out.querySelector('.lis'),ans=a.answer,lg=(AL()||k.language);if(al){al.onclick=()=>{lastLang=lg;speak(ans);};vlabels();}const cb=out.querySelector('.cpy');if(cb)cb.onclick=async()=>{try{await navigator.clipboard.writeText(ans+'\n\n'+location.href.split('?')[0]);const s=cb.querySelector('span');s.textContent=AC[L].cd;setTimeout(()=>s.textContent=AC[L].cp,1500);}catch(e){}};const sb=out.querySelector('.shr');if(sb)sb.onclick=()=>{try{navigator.share({text:ans,url:location.href.split('?')[0]});}catch(e){}};
+  }catch(e){cur.innerHTML='<div class="status">'+esc(e.message==='busy'?u.busy:u.err)+(location.search.includes('debug=1')?' ['+esc(String(e.message)+' '+String(e.stack||'').slice(0,300))+']':'')+'</div><button class="retry" type="button">'+esc(AC[L].rt)+'</button>';const rb=cur.querySelector('.retry');if(rb)rb.onclick=()=>{$('q').value=q;redo=true;cur.parentNode.remove();skipC=true;go();};}
+  finally{busy=false;updAsk();}
 }
 $('ask').onclick=go;
-var cur=null;
-function addUser(t){const m=document.createElement('div');m.className='msg user';const b=document.createElement('div');b.className='bub';b.textContent=t;m.appendChild(b);$('chat').appendChild(m);$('chat').scrollTop=$('chat').scrollHeight;}
+var cur=null,redo=false;const SV=(d)=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';const ISP=SV('<path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>'),ICP=SV('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>'),ISH=SV('<path d="M12 16V4M7 9l5-5 5 5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>');
+function addUser(t){$('welcome').style.display='none';$('chat').classList.remove('empty');$('newc').hidden=false;const m=document.createElement('div');m.className='msg user';const b=document.createElement('div');b.className='bub';b.textContent=t;m.appendChild(b);$('chat').appendChild(m);$('chat').scrollTop=$('chat').scrollHeight;}
 function addBot(){const m=document.createElement('div');m.className='msg bot';const b=document.createElement('div');b.className='bub';m.appendChild(b);$('chat').appendChild(m);$('chat').scrollTop=$('chat').scrollHeight;return b;}
 function scrollB(b){const c=$('chat');const m=b.parentNode;if(m.offsetHeight>c.clientHeight-20)c.scrollTop=m.offsetTop-8;else c.scrollTop=c.scrollHeight;}
-function fit(){const q=$('q');q.style.height='auto';q.style.height=Math.min(q.scrollHeight,120)+'px';}
+function updAsk(){$('ask').disabled=busy||!$('q').value.trim();}
+function fit(){updAsk();const q=$('q');q.style.height='auto';q.style.height=Math.min(q.scrollHeight,120)+'px';}
 $('q').addEventListener('input',fit);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();go();}});
 $('gear').onclick=()=>{const p=$('panel');p.hidden=!p.hidden;$('gear').setAttribute('aria-expanded',!p.hidden);};
@@ -266,7 +331,7 @@ const UL={te:'te-IN',hi:'hi-IN',en:'en-IN'};
 function AL(){const v=$('alang').value;if(v==='__other')return ($('alang2').value||'').replace(/[^\p{L} \-()]/gu,'').trim().slice(0,30);return v;}
 function setV(kind,t){const p=$('vmsg');p.className='vmsg'+(kind?' '+kind:'');p.textContent=t||'';}
 function vm(t){setV(t?'err':'',t);}
-function vlabels(){const v=VT[L];$('miclab').textContent=rec?v.stop:v.mic;$('mic').classList.toggle('on',!!rec);const l=$('lis');if(l)l.textContent=speaking?v.lstop:v.lis;}
+function vlabels(){const v=VT[L];$('miclab').textContent=rec?v.stop:v.mic;$('mic').classList.toggle('on',!!rec);document.querySelectorAll('.lis span').forEach(s=>s.textContent=speaking?v.lstop:v.lis);}
 var rec=null,speaking=false,lastLang='',lastAns='';
 VT.te.start='మైక్ ప్రారంభిస్తున్నాం... అనుమతి అడిగితే అనుమతించండి.';VT.hi.start='माइक चालू हो रहा है... अनुमति माँगे तो अनुमति दें।';VT.en.start='Starting the microphone... tap Allow if asked.';VT.te.hear2='వింటున్నాం... ఇప్పుడు మాట్లాడండి. పూర్తయ్యాక ఆపండి నొక్కండి.';VT.te.chk='పై పాఠం సరిచూసి, అడగండి నొక్కండి.';VT.te.blocked='మైక్ అనుమతి లేదు. బ్రౌజర్ సెట్టింగ్స్‌లో మైక్‌ను అనుమతించండి, లేదా ప్రశ్న రాయండి.';VT.te.fail='అర్థం కాలేదు. ఫోన్‌కు దగ్గరగా మాట్లాడండి లేదా రాయండి.';
 VT.hi.hear2='सुन रहे हैं... अब बोलिए। पूरा होने पर रुकिए दबाएँ।';VT.hi.chk='ऊपर का पाठ जाँचें, फिर उत्तर दें दबाएँ।';VT.hi.blocked='माइक की अनुमति नहीं है। ब्राउज़र सेटिंग में माइक की अनुमति दें, या प्रश्न लिखें।';VT.hi.fail='समझ नहीं आया। फ़ोन के पास बोलें या लिखें।';
@@ -320,8 +385,8 @@ function showClar(q,qs){
   h+='<div class="acts"><button class="pri" id="cgo" type="button">'+esc(c.go)+'</button><button class="sec" id="cany" type="button">'+esc(c.any)+'</button></div></div>';
   out.innerHTML=h;
   out.querySelectorAll('.opts').forEach(d=>d.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+d.dataset.i,j=+b.dataset.j;sel[i]=sel[i]===j?null:j;d.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',sel[i]===+x.dataset.j));}));
-  $('cany').onclick=()=>{skipC=true;go();};
-  $('cgo').onclick=()=>{const add=sel.map((j,i)=>j===null?'':qs[i].options[j]).filter(Boolean);if(add.length)$('q').value=q+' ('+add.join(', ')+')';skipC=true;go();};
+  $('cany').onclick=()=>{skipC=true;redo=true;out.parentNode.remove();$('q').value=q;go();};
+  $('cgo').onclick=()=>{const add=sel.map((j,i)=>j===null?'':qs[i].options[j]).filter(Boolean);$('q').value=add.length?q+' ('+add.join(', ')+')':q;skipC=true;redo=true;out.parentNode.remove();go();};
 }
 try{const sv=localStorage.getItem('sd-al');if(sv!==null){$('alang').value=sv;if($('alang').value!==sv)$('alang').value='';$('alang2').style.display=$('alang').value==='__other'?'block':'none';}}catch(e){}$('alang').onchange=()=>{$('alang2').style.display=$('alang').value==='__other'?'block':'none';try{localStorage.setItem('sd-al',$('alang').value)}catch(e){}};
 
@@ -333,9 +398,9 @@ async function loadVideos(q,kws,lang,bub){
     if(!r.videos||!r.videos.length)return;const c=CL[L];
     const d=document.createElement('div');d.className='vcs';
     let h='<h3>'+esc(c.vid)+'</h3><p class="vn">'+esc(c.vn)+'</p>';
-    r.videos.forEach((v,i)=>{h+='<div class="vc" data-id="'+esc(v.id)+'"><button type="button" class="th" aria-label="Play"><img loading="lazy" alt="" src="'+esc(v.thumb)+'"></button><span class="vt"><b>'+esc(v.title)+'</b><small>'+esc(v.channel)+' | '+v.mins+' min</small> <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+encodeURIComponent(v.id)+'">YouTube</a></span></div>';});
-    d.innerHTML=h;bub.appendChild(d);
-    d.querySelectorAll('.vc').forEach(vc=>vc.querySelector('.th').onclick=()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(vc.dataset.id)+'?autoplay=1&rel=0&playsinline=1';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='video';vc.replaceChild(f,vc.querySelector('.th'));});
+    h+='<div class="vrow">';r.videos.forEach((v,i)=>{h+='<div class="vc" data-id="'+esc(v.id)+'"><button type="button" class="th" aria-label="Play"><img loading="lazy" alt="" src="'+esc(v.thumb)+'"></button><span class="vt"><b>'+esc(v.title)+'</b><small>'+esc(v.channel)+' | '+v.mins+' min</small> <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+encodeURIComponent(v.id)+'">YouTube</a></span></div>';});
+    h+='</div>';d.innerHTML=h;bub.appendChild(d);
+    d.querySelectorAll('.vc').forEach(vc=>vc.querySelector('.th').onclick=()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(vc.dataset.id)+'?autoplay=1&rel=0&playsinline=1';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title='video';vc.replaceChild(f,vc.querySelector('.th'));vc.classList.add('play');vc.scrollIntoView({block:'nearest',inline:'start'});});
   }catch(e){}
 }
 
