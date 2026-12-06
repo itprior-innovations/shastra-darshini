@@ -142,4 +142,5 @@ $('ask').onclick=go;
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))go();});
 fetch('sources.json').then(r=>r.json()).then(j=>{SRC=j;const ul=$('liblist');const seen=new Set();Object.values(j).forEach(s=>{if(seen.has(s.title))return;seen.add(s.title);const li=document.createElement('li');li.textContent=s.title+' ('+s.ed+')';ul.appendChild(li);});});
 ui();
+try{const p=new URLSearchParams(location.search);const lq=p.get('lang');if(UI[lq]){L=lq;ui();}const qq=p.get('q');if(qq){$('q').value=qq.slice(0,400);go();}}catch(e){}
 </script></body></html>
