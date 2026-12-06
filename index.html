@@ -211,7 +211,7 @@ $('ask').onclick=go;
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))go();});
 fetch('sources.json').then(r=>r.json()).then(j=>{SRC=j;const ul=$('liblist');const seen=new Set();Object.values(j).forEach(s=>{if(seen.has(s.title))return;seen.add(s.title);const li=document.createElement('li');li.textContent=s.title+' ('+s.ed+')';ul.appendChild(li);});});
 ui();
-try{const p=new URLSearchParams(location.search);const lq=p.get('lang');if(UI[lq]){L=lq;ui();}{const aq=new URLSearchParams(location.search).get('al');if(aq&&[...$('alang').options].some(o=>o.value===aq))$('alang').value=aq;}const qq=p.get('q');if(qq){$('q').value=qq.slice(0,400);go();}}catch(e){}
+try{const p=new URLSearchParams(location.search);const lq=p.get('lang');if(UI[lq]){L=lq;ui();}{const aq=new URLSearchParams(location.search).get('al');if(aq&&[...$('alang').options].some(o=>o.value===aq))$('alang').value=aq;}if(p.get('mic')==='1')setTimeout(()=>$('mic').click(),300);const qq=p.get('q');if(qq){$('q').value=qq.slice(0,400);go();}}catch(e){}
 const VT={te:{mic:'మాట్లాడండి',stop:'ఆపండి',lis:'వినండి',lstop:'ఆపు',nomic:'ఈ ఫోన్‌లో మైక్ అనుమతి లేదు లేదా పనిచేయడం లేదు.',nov:'ఈ ఫోన్‌లో ఈ భాషకు స్వరం లేదు. సమాధానం చదవండి.',hear:'వింటున్నాం...',tr:'అక్షరాలుగా మారుస్తున్నాం...',none:'ఏమీ వినబడలేదు. మళ్ళీ ప్రయత్నించండి.'},
 hi:{mic:'बोलिए',stop:'रुकिए',lis:'सुनिए',lstop:'रोकें',nomic:'इस फ़ोन पर माइक की अनुमति नहीं है या काम नहीं कर रहा।',nov:'इस फ़ोन पर इस भाषा की आवाज़ नहीं है। उत्तर पढ़ें।',hear:'सुन रहे हैं...',tr:'लिख रहे हैं...',none:'कुछ सुनाई नहीं दिया। फिर कोशिश करें।'},
 en:{mic:'Speak',stop:'Stop',lis:'Listen',lstop:'Stop',nomic:'Microphone is blocked or not working on this device.',nov:'This device has no voice for this language. Please read the answer.',hear:'Listening...',tr:'Converting to text...',none:'Heard nothing. Try again.'}};
@@ -222,7 +222,7 @@ function setV(kind,t){const p=$('vmsg');p.className='vmsg'+(kind?' '+kind:'');p.
 function vm(t){setV(t?'err':'',t);}
 function vlabels(){const v=VT[L];$('miclab').textContent=rec?v.stop:v.mic;$('mic').classList.toggle('on',!!rec);const l=$('lis');if(l)l.textContent=speaking?v.lstop:v.lis;}
 var rec=null,speaking=false,lastLang='',lastAns='';
-VT.te.hear2='వింటున్నాం... ఇప్పుడు మాట్లాడండి. పూర్తయ్యాక ఆపండి నొక్కండి.';VT.te.chk='పై పాఠం సరిచూసి, అడగండి నొక్కండి.';VT.te.blocked='మైక్ అనుమతి లేదు. బ్రౌజర్ సెట్టింగ్స్‌లో మైక్‌ను అనుమతించండి, లేదా ప్రశ్న రాయండి.';VT.te.fail='అర్థం కాలేదు. ఫోన్‌కు దగ్గరగా మాట్లాడండి లేదా రాయండి.';
+VT.te.start='మైక్ ప్రారంభిస్తున్నాం... అనుమతి అడిగితే అనుమతించండి.';VT.hi.start='माइक चालू हो रहा है... अनुमति माँगे तो अनुमति दें।';VT.en.start='Starting the microphone... tap Allow if asked.';VT.te.hear2='వింటున్నాం... ఇప్పుడు మాట్లాడండి. పూర్తయ్యాక ఆపండి నొక్కండి.';VT.te.chk='పై పాఠం సరిచూసి, అడగండి నొక్కండి.';VT.te.blocked='మైక్ అనుమతి లేదు. బ్రౌజర్ సెట్టింగ్స్‌లో మైక్‌ను అనుమతించండి, లేదా ప్రశ్న రాయండి.';VT.te.fail='అర్థం కాలేదు. ఫోన్‌కు దగ్గరగా మాట్లాడండి లేదా రాయండి.';
 VT.hi.hear2='सुन रहे हैं... अब बोलिए। पूरा होने पर रुकिए दबाएँ।';VT.hi.chk='ऊपर का पाठ जाँचें, फिर उत्तर दें दबाएँ।';VT.hi.blocked='माइक की अनुमति नहीं है। ब्राउज़र सेटिंग में माइक की अनुमति दें, या प्रश्न लिखें।';VT.hi.fail='समझ नहीं आया। फ़ोन के पास बोलें या लिखें।';
 VT.en.hear2='Listening... speak now. Tap Stop when you finish.';VT.en.chk='Check the text above, then tap Ask.';VT.en.blocked='Microphone is blocked. Allow the microphone in the browser settings, or type your question.';VT.en.fail='Could not understand. Speak closer to the phone, or type.';
 function done(t){if(t){$('q').value=t;setV('ok',VT[L].chk);$('ask').classList.add('pulse');$('q').focus();}else setV('err',VT[L].fail);}
@@ -248,7 +248,7 @@ async function startRec(){
 $('mic').onclick=()=>{
   if(rec){rec.stop();return;}
   if(!navigator.mediaDevices||!window.MediaRecorder){setV('err',VT[L].blocked);return;}
-  rec={stop:()=>{}};vlabels();startRec();
+  rec={stop:()=>{}};vlabels();setV('work',VT[L].start);startRec();
 };
 function speak(text){
   const ss=window.speechSynthesis;if(!ss){vm(VT[L].nov);return;}
