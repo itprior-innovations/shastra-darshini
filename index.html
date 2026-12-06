@@ -103,7 +103,7 @@ footer{text-align:center;padding:18px 16px 40px;color:var(--soft);font-size:14px
 .practical h3{margin:0 0 8px;font-size:17px;color:#3f5a2f}
 .practical ol{margin:0;padding-left:1.2em}
 .practical small{display:block;color:var(--soft);margin-top:8px;font-size:13px}
-</style></head><body>
+.partial{font-size:15px;color:var(--soft);border-left:3px solid var(--saff);padding-left:10px}</style></head><body>
 <header>
 <div class="om" aria-hidden="true">ॐ</div>
 <h1 id="t_title">శాస్త్ర దర్శిని</h1>
@@ -192,7 +192,7 @@ async function go(){
     st(u.s3);
     const a=await post('/answer',{q,language:(AL()||k.language),life:!!k.life,passages:ps.map(p=>({ref:(SRC[p.src]||{}).title+', '+p.loc,text:p.text}))});
     let h='';const c=CL[L];
-    if(a.found||a.life){lastLang=(AL()||k.language);lastAns=a.answer;h+='<div class="answer"><h2>'+esc(u.ans)+'</h2>'+a.answer.split(/\n\s*\n|\\n\\n/).filter(x=>x.trim()).map(x=>'<p>'+esc(x.trim())+'</p>').join('')+'<button class="listen" id="lis" type="button"></button></div>';
+    if(a.found||a.life){lastLang=(AL()||k.language);lastAns=a.answer;h+='<div class="answer"><h2>'+esc(u.ans)+'</h2>'+a.answer.split(/\n\s*\n|\\n\\n/).filter(x=>x.trim()).map(x=>'<p>'+esc(x.trim())+'</p>').join('')+(a.partial?'<p class="partial">'+esc(CL[L].pa)+' '+esc(a.partial)+'</p>':'')+'<button class="listen" id="lis" type="button"></button></div>';
       if(a.practical&&a.practical.length){h+='<div class="practical"><h3>'+esc(c.pr)+'</h3><ol>'+a.practical.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><small>'+esc(c.prn)+'</small></div>';}
       if(a.followups&&a.followups.length){h+='<div class="fu"><h3>'+esc(c.fu)+'</h3><div class="chips" id="fuc">'+a.followups.map((f,i)=>'<button type="button" data-i="'+i+'">'+esc(f)+'</button>').join('')+'</div></div>';FU=a.followups;}
       if(a.modern){h+='<details class="fold"><summary>'+esc(c.mod)+'</summary><div class="fb"><p style="margin:0">'+esc(a.modern)+'</p><small style="display:block;color:var(--soft);margin-top:6px">'+esc(c.modn)+'</small></div></details>';}}
@@ -265,6 +265,7 @@ vlabels();
 const CL={te:{pr:'ఆచరణాత్మక మార్గదర్శనం (గ్రంథంలో ఉన్నది కాదు)',prn:'ఇవి సాధారణ సూచనలు మాత్రమే. వైద్య, న్యాయ, ధన విషయాల్లో తగిన నిపుణుడిని సంప్రదించండి.',any:'ఇలాగే సమాధానం ఇవ్వండి',go:'సమాధానం ఇవ్వండి',h:'మరింత స్పష్టత కోసం',mod:'ఈ కాలపు ఉదాహరణ (గ్రంథంలో ఉన్నది కాదు)',modn:'ఇది యంత్రం ఇచ్చిన ఊహాత్మక ఉదాహరణ. ఏ గ్రంథం దీనిని చెప్పలేదు.',fu:'తరువాత ఇవి అడగవచ్చు'},
 hi:{pr:'व्यावहारिक मार्गदर्शन (ग्रंथ में नहीं है)',prn:'ये सामान्य सुझाव हैं। चिकित्सा, कानून या धन के मामलों में उचित विशेषज्ञ से सलाह लें।',any:'ऐसे ही उत्तर दें',go:'उत्तर दें',h:'थोड़ा और स्पष्ट करें',mod:'आज का उदाहरण (ग्रंथ में नहीं है)',modn:'यह मशीन द्वारा दिया गया उदाहरण है। किसी ग्रंथ ने यह नहीं कहा।',fu:'आगे यह पूछ सकते हैं'},
 en:{pr:'Practical guidance (not from the text)',prn:'These are general suggestions only. For medical, legal or money matters, consult a suitable professional.',any:'Answer as it is',go:'Answer',h:'To make it clearer',mod:'A modern example (not from the text)',modn:'This is a machine-written illustration. No scripture says this.',fu:'You could ask next'}};
+CL.te.pa='గ్రంథాలలో నేరుగా లేనిది:';CL.hi.pa='ग्रंथों में सीधे नहीं मिला:';CL.en.pa='Not directly stated in these texts:';
 var skipC=false,FU=[];
 function showClar(q,qs){
   const c=CL[L],out=$('out');const sel=qs.map(()=>null);
