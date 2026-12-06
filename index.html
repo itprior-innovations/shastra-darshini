@@ -117,7 +117,7 @@ header{flex:none;padding:6px 12px 6px;text-align:left;position:relative;z-index:
 .panel{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:2px solid var(--gold);padding:12px 14px;max-height:70dvh;overflow:auto;box-shadow:0 8px 16px #0003}
 .panel[hidden]{display:none}
 .panel .note{margin-top:14px}
-#chat{flex:1;overflow-y:auto;max-width:none;width:100%;margin:0;padding:12px 10px 16px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+label.q[hidden]{display:none}#chat{position:relative;flex:1;overflow-y:auto;max-width:none;width:100%;margin:0;padding:12px 10px 16px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
 .msg{display:flex;margin:10px auto;max-width:720px}
 .msg.user{justify-content:flex-end}
 .bub{max-width:94%;padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--paper);word-wrap:break-word;overflow-wrap:anywhere}
@@ -133,7 +133,7 @@ header{flex:none;padding:6px 12px 6px;text-align:left;position:relative;z-index:
 .bub .ex{margin:6px 0 4px}
 .vmsg{flex:none;margin:0 10px 6px}
 .bar{flex:none;display:flex;gap:8px;align-items:flex-end;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--paper);border-top:1.5px solid var(--gold)}
-.bar textarea{flex:1;min-height:48px;max-height:120px;padding:11px 14px;font-size:17px;border-radius:24px;resize:none;line-height:1.4}
+.bar textarea{overflow:hidden;flex:1;min-height:48px;max-height:120px;padding:11px 14px;font-size:17px;border-radius:24px;resize:none;line-height:1.4}
 .bar .mic{min-height:48px;min-width:48px;width:48px;padding:0;border-radius:50%;flex:none;gap:0}
 .bar .mic.on{width:auto;padding:0 14px;border-radius:24px;gap:6px}
 #miclab{display:none}.mic.on #miclab{display:inline}
@@ -170,19 +170,19 @@ header{flex:none;padding:6px 12px 6px;text-align:left;position:relative;z-index:
 const WORKER='https://dharma-guide.aisivendra.workers.dev';
 const UI={
 te:{title:'శాస్త్ర దర్శిని',sub:'శాస్త్రాల నుంచి మీ ధర్మ సందేహానికి సమాధానం',label:'మీ ప్రశ్న',ask:'అడగండి',clear:'తుడిచివేయి',ex:'ఉదాహరణలు',lib:'ఈ సేవ ఏ గ్రంథాలను చదువుతుంది',
- ph:'మీ ప్రశ్న ఇక్కడ రాయండి. ఏ భాషలో అయినా అడగవచ్చు.',
+ ph:'మీ ప్రశ్న రాయండి...',
  chips:['ప్రహ్లాదుని కథ ఏమిటి?','ధర్మం అంటే ఏమిటి?','సత్యం గురించి మనుస్మృతి ఏమి చెబుతుంది?','కర్మ యోగం అంటే ఏమిటి?'],
  s1:'ప్రశ్నను అర్థం చేసుకుంటున్నాం...',s2:'గ్రంథాలలో వెతుకుతున్నాం...',s3:'గ్రంథ భాగాల నుంచి సమాధానం తయారవుతోంది...',ans:'సమాధానం',src:'ఆధారాలు (గ్రంథ భాగాలు)',
  nf:'ఈ ప్రశ్నకు సమాధానం మా గ్రంథాలలో కనబడలేదు.',nfh:'వేరే పదాలతో లేదా మరింత స్పష్టంగా అడగండి. క్రింది భాగాలు దగ్గరగా ఉన్నవి కానీ సమాధానం ఇవ్వవు.',busy:'ఇప్పుడు సేవ బిజీగా ఉంది. కొద్ది సేపటి తర్వాత మళ్లీ ప్రయత్నించండి.',err:'ఏదో తప్పు జరిగింది. మళ్లీ ప్రయత్నించండి.',
  note:'సమాధానాలు పాత ఆంగ్ల అనువాదాల (పబ్లిక్ డొమైన్) భాగాల నుంచి యంత్రం తయారు చేస్తుంది. స్కాన్ చేసిన పుస్తకాల్లో తప్పులు ఉండవచ్చు; అధ్యాయ సంఖ్య సుమారు మాత్రమే. ముఖ్యమైన నిర్ణయాలకు పండితులను సంప్రదించండి.'},
 hi:{title:'शास्त्र दर्शिनी',sub:'अपने धर्म-संदेह का उत्तर शास्त्रों से',label:'आपका प्रश्न',ask:'पूछें',clear:'मिटाएँ',ex:'उदाहरण',lib:'यह सेवा कौन से ग्रंथ पढ़ती है',
- ph:'अपना प्रश्न यहाँ लिखें। किसी भी भाषा में पूछ सकते हैं।',
+ ph:'अपना प्रश्न लिखें...',
  chips:['प्रह्लाद की कथा क्या है?','धर्म का क्या अर्थ है?','मनुस्मृति सत्य के बारे में क्या कहती है?','कर्म योग क्या है?'],
  s1:'प्रश्न समझ रहे हैं...',s2:'ग्रंथों में खोज रहे हैं...',s3:'ग्रंथ के अंशों से उत्तर बन रहा है...',ans:'उत्तर',src:'आधार (ग्रंथ के अंश)',
  nf:'इस प्रश्न का उत्तर हमारे ग्रंथों में नहीं मिला।',nfh:'अलग शब्दों में या और स्पष्ट पूछें। नीचे के अंश निकट हैं पर उत्तर नहीं देते।',busy:'सेवा अभी व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।',err:'कुछ गड़बड़ हुई। फिर कोशिश करें।',
  note:'उत्तर पुराने अंग्रेज़ी अनुवादों (सार्वजनिक डोमेन) के अंशों से मशीन द्वारा बनते हैं। स्कैन की गई पुस्तकों में त्रुटियाँ हो सकती हैं; अध्याय संख्या लगभग है। महत्वपूर्ण निर्णयों के लिए विद्वानों से पूछें।'},
 en:{title:'Shastra Darshini',sub:'Ask a dharma question. Answers come from the shastras, with book names.',label:'Your question',ask:'Ask',clear:'Clear',ex:'Examples',lib:'Which texts this reads',
- ph:'Write your question here. You can ask in any language.',
+ ph:'Ask your question...',
  chips:['What is the story of Prahlada?','What does dharma mean?','What does Manu say about truthfulness?','What is karma yoga?'],
  s1:'Understanding the question...',s2:'Searching the texts...',s3:'Writing an answer from the passages...',ans:'Answer',src:'Sources (passages from the texts)',
  nf:'The answer to this was not found in the texts we have.',nfh:'Try different words or ask more plainly. The passages below are the closest ones but do not answer it.',busy:'The service is busy right now. Try again in a little while.',err:'Something went wrong. Try again.',
