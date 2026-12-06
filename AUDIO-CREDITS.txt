@@ -1,0 +1,1 @@
+Background drone: synthesised by us (Python/numpy, tanpura-style plucked-string drone, Sa-Pa-Sa-Sa pattern). No samples, no recordings, no third-party audio, no licence needed. No Sanskrit vocals.

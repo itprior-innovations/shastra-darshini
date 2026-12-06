@@ -71,12 +71,13 @@ footer{text-align:center;padding:18px 16px 40px;color:var(--soft);font-size:14px
 .vc{display:flex;gap:12px;background:var(--paper);border:1px solid var(--gold);border-radius:4px;padding:8px;margin-bottom:10px;text-decoration:none;color:var(--ink)}
 .vc img{width:128px;height:72px;object-fit:cover;border-radius:3px;flex:none;background:#ddd}.vc b{display:block;font-size:15px;line-height:1.3}.vc small{color:var(--soft);font-size:13px}
 .alang select,#alang2{min-width:0;max-width:100%;box-sizing:border-box}.alang label{flex:none}html,body{overflow-x:hidden}
+.bgmrow{text-align:center;margin:6px 0 0}#bgm{min-height:40px;padding:0 16px;border:1px solid var(--gold);background:transparent;color:var(--ink);font:inherit;font-size:15px;border-radius:20px;cursor:pointer}#bgm[aria-pressed=true]{background:var(--kum);color:#fff7e6;border-color:var(--kum)}
 </style></head><body>
 <header>
 <div class="om" aria-hidden="true">ॐ</div>
 <h1 id="t_title">శాస్త్ర దర్శిని</h1>
 <p class="sub" id="t_sub">పురాణాలు, వేదాలు, ఉపనిషత్తులు, రామాయణం, గీత, మనుస్మృతి నుంచి మాత్రమే సమాధానం</p>
-<div class="langbar" role="group" aria-label="Language"><button data-l="te" aria-pressed="true">తెలుగు</button><button data-l="hi" aria-pressed="false">हिन्दी</button><button data-l="en" aria-pressed="false">English</button></div>
+<div class="bgmrow"><button id="bgm" type="button" aria-pressed="false"></button></div><div class="langbar" role="group" aria-label="Language"><button data-l="te" aria-pressed="true">తెలుగు</button><button data-l="hi" aria-pressed="false">हिन्दी</button><button data-l="en" aria-pressed="false">English</button></div>
 </header>
 <main>
 <label class="q" for="q" id="t_label">మీ ప్రశ్న</label>
@@ -198,12 +199,12 @@ $('mic').onclick=()=>{
 };
 function speak(text){
   const ss=window.speechSynthesis;if(!ss){vm(VT[L].nov);return;}
-  if(speaking){ss.cancel();speaking=false;vlabels();return;}
+  if(speaking){ss.cancel();speaking=false;duck(false);vlabels();return;}
   const tag=BCP[(lastLang||'').toLowerCase()]||UL[L];const base=tag.split('-')[0];
   const vs=ss.getVoices();const v=vs.find(x=>x.lang.replace('_','-').toLowerCase()===tag.toLowerCase())||vs.find(x=>x.lang.toLowerCase().startsWith(base));
   if(!v){vm(VT[L].nov);return;}
   const u=new SpeechSynthesisUtterance(text);u.lang=tag;u.voice=v;u.rate=.9;
-  u.onend=u.onerror=()=>{speaking=false;vlabels();};speaking=true;vlabels();vm('');ss.speak(u);
+  u.onend=u.onerror=()=>{speaking=false;duck(false);vlabels();};speaking=true;duck(true);vlabels();vm('');ss.speak(u);
 }
 if(window.speechSynthesis)speechSynthesis.getVoices();
 vlabels();
@@ -235,4 +236,15 @@ async function loadVideos(q,kws,lang){
     h+='</div>';const d=document.createElement('div');d.innerHTML=h;$('out').appendChild(d);
   }catch(e){}
 }
+
+const BG={te:{off:'నేపథ్య సంగీతం: ఆఫ్',on:'నేపథ్య సంగీతం: ఆన్'},hi:{off:'पृष्ठभूमि संगीत: बंद',on:'पृष्ठभूमि संगीत: चालू'},en:{off:'Background drone: off',on:'Background drone: on'}};
+var bgA=null,bgOn=false;
+function bgLabel(){const b=$('bgm');b.textContent=BG[L][bgOn?'on':'off'];b.setAttribute('aria-pressed',bgOn);}
+$('bgm').onclick=()=>{
+  if(!bgA){bgA=new Audio('drone.mp3');bgA.loop=true;bgA.volume=0.12;}
+  bgOn=!bgOn;if(bgOn){bgA.play().catch(()=>{bgOn=false;bgLabel();});}else bgA.pause();bgLabel();
+};
+function duck(on){if(bgA)bgA.volume=on?0.02:0.12;}
+document.querySelectorAll('.langbar button').forEach(b=>b.addEventListener('click',()=>setTimeout(bgLabel,0)));
+bgLabel();
 </script></body></html>
