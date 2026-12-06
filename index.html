@@ -66,6 +66,7 @@ footer{text-align:center;padding:18px 16px 40px;color:var(--soft);font-size:14px
 .modern h3{margin:0 0 6px;font-size:16px;color:#3f5a2f}
 .modern small{display:block;color:var(--soft);margin-top:6px;font-size:13px}
 .fu{margin-top:14px}.fu h3{font-size:15px;color:var(--soft);margin:0 0 8px;font-weight:600}
+.alang{display:flex;gap:10px;align-items:center;margin:4px 0 8px;font-size:15px;color:var(--soft)}.alang select{flex:1;min-height:44px;padding:0 10px;border:1.5px solid var(--gold);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;border-radius:4px}
 </style></head><body>
 <header>
 <div class="om" aria-hidden="true">ॐ</div>
@@ -76,7 +77,7 @@ footer{text-align:center;padding:18px 16px 40px;color:var(--soft);font-size:14px
 <main>
 <label class="q" for="q" id="t_label">మీ ప్రశ్న</label>
 <textarea id="q" maxlength="400" rows="3" lang=""></textarea>
-<div class="vmsg" id="vmsg" aria-live="polite"></div><div class="row"><button class="mic" id="mic" type="button" aria-label="mic">Mic</button><button class="ask" id="ask">అడగండి</button><button class="clear" id="clr">తుడిచివేయి</button></div>
+<div class="alang"><label for="alang" id="t_al">Answer language</label><select id="alang"><option value="">Same as my question</option><option value="Telugu">తెలుగు Telugu</option><option value="Hindi">हिन्दी Hindi</option><option value="English">English</option><option value="Tamil">தமிழ் Tamil</option><option value="Kannada">ಕನ್ನಡ Kannada</option><option value="Malayalam">മലയാളം Malayalam</option><option value="Marathi">मराठी Marathi</option><option value="Bengali">বাংলা Bengali</option><option value="Gujarati">ગુજરાતી Gujarati</option><option value="Punjabi">ਪੰਜਾਬੀ Punjabi</option><option value="Odia">ଓଡ଼ିଆ Odia</option><option value="Urdu">اردو Urdu</option><option value="Nepali">नेपाली Nepali</option><option value="Spanish">Español Spanish</option><option value="French">Français French</option><option value="German">Deutsch German</option><option value="Portuguese">Português Portuguese</option><option value="Italian">Italiano Italian</option><option value="Russian">Русский Russian</option><option value="Arabic">العربية Arabic</option><option value="Indonesian">Bahasa Indonesia Indonesian</option><option value="Japanese">日本語 Japanese</option><option value="Korean">한국어 Korean</option><option value="Chinese">中文 Chinese</option></select></div><div class="vmsg" id="vmsg" aria-live="polite"></div><div class="row"><button class="mic" id="mic" type="button" aria-label="mic">Mic</button><button class="ask" id="ask">అడగండి</button><button class="clear" id="clr">తుడిచివేయి</button></div>
 <div class="ex" id="t_ex">ఉదాహరణలు</div>
 <div class="chips" id="chips"></div>
 <div id="out" aria-live="polite"></div>
@@ -141,14 +142,14 @@ async function go(){
   if(busy)return;const q=$('q').value.trim();if(!q)return;const u=UI[L];busy=true;$('ask').disabled=true;const out=$('out');
   const st=m=>{out.innerHTML='<div class="status">'+esc(m)+'</div>';};
   try{
-    if(!skipC&&q.split(/\s+/).length<=7){st(u.s1);let cr=null;try{cr=await post('/clarify',{q,ui:L});}catch(e){}if(cr&&cr.clarify&&cr.questions&&cr.questions.length){showClar(q,cr.questions);return;}}
+    if(!skipC&&q.split(/\s+/).length<=7){st(u.s1);let cr=null;try{cr=await post('/clarify',{q,ui:L,lang:$('alang').value});}catch(e){}if(cr&&cr.clarify&&cr.questions&&cr.questions.length){showClar(q,cr.questions);return;}}
     skipC=false;st(u.s1);const k=await post('/keywords',{q});
     st(u.s2);const ps=await search(k.keywords);
     if(!ps.length){out.innerHTML='<div class="answer nf"><h2>'+esc(u.nf)+'</h2><p>'+esc(u.nfh)+'</p></div>';return;}
     st(u.s3);
-    const a=await post('/answer',{q,language:k.language,passages:ps.map(p=>({ref:(SRC[p.src]||{}).title+', '+p.loc,text:p.text}))});
+    const a=await post('/answer',{q,language:($('alang').value||k.language),passages:ps.map(p=>({ref:(SRC[p.src]||{}).title+', '+p.loc,text:p.text}))});
     let h='';
-    if(a.found){lastLang=k.language;lastAns=a.answer;h+='<div class="answer"><h2>'+esc(u.ans)+'</h2><p>'+esc(a.answer)+'</p><button class="listen" id="lis" type="button"></button></div>';if(a.modern){const c=CL[L];h+='<div class="modern"><h3>'+esc(c.mod)+'</h3><p style="margin:0">'+esc(a.modern)+'</p><small>'+esc(c.modn)+'</small></div>';}if(a.followups&&a.followups.length){h+='<div class="fu"><h3>'+esc(CL[L].fu)+'</h3><div class="chips" id="fuc">'+a.followups.map((f,i)=>'<button type="button" data-i="'+i+'">'+esc(f)+'</button>').join('')+'</div></div>';FU=a.followups;}}
+    if(a.found){lastLang=($('alang').value||k.language);lastAns=a.answer;h+='<div class="answer"><h2>'+esc(u.ans)+'</h2><p>'+esc(a.answer)+'</p><button class="listen" id="lis" type="button"></button></div>';if(a.modern){const c=CL[L];h+='<div class="modern"><h3>'+esc(c.mod)+'</h3><p style="margin:0">'+esc(a.modern)+'</p><small>'+esc(c.modn)+'</small></div>';}if(a.followups&&a.followups.length){h+='<div class="fu"><h3>'+esc(CL[L].fu)+'</h3><div class="chips" id="fuc">'+a.followups.map((f,i)=>'<button type="button" data-i="'+i+'">'+esc(f)+'</button>').join('')+'</div></div>';FU=a.followups;}}
     else{h+='<div class="answer nf"><h2>'+esc(u.nf)+'</h2><p>'+esc(u.nfh)+'</p></div>';}
     const show=a.found?ps.map((p,i)=>[p,i+1]).filter(x=>a.cites.includes(x[1])):ps.map((p,i)=>[p,i+1]).slice(0,3);
     h+='<div class="src"><h2>'+esc(u.src)+'</h2>';
@@ -165,7 +166,7 @@ try{const p=new URLSearchParams(location.search);const lq=p.get('lang');if(UI[lq
 const VT={te:{mic:'మాట్లాడండి',stop:'ఆపండి',lis:'వినండి',lstop:'ఆపు',nomic:'ఈ ఫోన్‌లో మైక్ అనుమతి లేదు లేదా పనిచేయడం లేదు.',nov:'ఈ ఫోన్‌లో ఈ భాషకు స్వరం లేదు. సమాధానం చదవండి.',hear:'వింటున్నాం...',tr:'అక్షరాలుగా మారుస్తున్నాం...',none:'ఏమీ వినబడలేదు. మళ్ళీ ప్రయత్నించండి.'},
 hi:{mic:'बोलिए',stop:'रुकिए',lis:'सुनिए',lstop:'रोकें',nomic:'इस फ़ोन पर माइक की अनुमति नहीं है या काम नहीं कर रहा।',nov:'इस फ़ोन पर इस भाषा की आवाज़ नहीं है। उत्तर पढ़ें।',hear:'सुन रहे हैं...',tr:'लिख रहे हैं...',none:'कुछ सुनाई नहीं दिया। फिर कोशिश करें।'},
 en:{mic:'Speak',stop:'Stop',lis:'Listen',lstop:'Stop',nomic:'Microphone is blocked or not working on this device.',nov:'This device has no voice for this language. Please read the answer.',hear:'Listening...',tr:'Converting to text...',none:'Heard nothing. Try again.'}};
-const BCP={telugu:'te-IN',hindi:'hi-IN',english:'en-IN',tamil:'ta-IN',kannada:'kn-IN',malayalam:'ml-IN',marathi:'mr-IN',bengali:'bn-IN',gujarati:'gu-IN',punjabi:'pa-IN',odia:'or-IN',sanskrit:'hi-IN'};
+const BCP={nepali:'ne-NP',urdu:'ur-PK',spanish:'es-ES',french:'fr-FR',german:'de-DE',portuguese:'pt-BR',italian:'it-IT',russian:'ru-RU',arabic:'ar-SA',indonesian:'id-ID',japanese:'ja-JP',korean:'ko-KR',chinese:'zh-CN',telugu:'te-IN',hindi:'hi-IN',english:'en-IN',tamil:'ta-IN',kannada:'kn-IN',malayalam:'ml-IN',marathi:'mr-IN',bengali:'bn-IN',gujarati:'gu-IN',punjabi:'pa-IN',odia:'or-IN',sanskrit:'hi-IN'};
 const UL={te:'te-IN',hi:'hi-IN',en:'en-IN'};
 function vm(t){$('vmsg').textContent=t||'';}
 function vlabels(){const v=VT[L];const m=$('mic');m.textContent=rec?v.stop:v.mic;m.classList.toggle('on',!!rec);const l=$('lis');if(l)l.textContent=speaking?v.lstop:v.lis;}
@@ -216,4 +217,5 @@ function showClar(q,qs){
   $('cany').onclick=()=>{skipC=true;go();};
   $('cgo').onclick=()=>{const add=sel.map((j,i)=>j===null?'':qs[i].options[j]).filter(Boolean);if(add.length)$('q').value=q+' ('+add.join(', ')+')';skipC=true;go();};
 }
+try{const sv=localStorage.getItem('sd-al');if(sv!==null)$('alang').value=sv;}catch(e){}$('alang').onchange=()=>{try{localStorage.setItem('sd-al',$('alang').value)}catch(e){}};
 </script></body></html>
