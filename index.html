@@ -204,7 +204,7 @@ async function go(){
     h+='</div></details>';
     out.innerHTML=h;$('chips').style.display='none';$('t_ex').style.display='none';setV('');
     const first=out.querySelector('.answer');if(first)first.scrollIntoView({behavior:'smooth',block:'start'});if(a.found)loadVideos(q,k.keywords,(AL()||k.language));if($('fuc'))$('fuc').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value=FU[+b.dataset.i];skipC=true;window.scrollTo({top:0,behavior:'smooth'});go();});if($('lis')){$('lis').onclick=()=>speak(lastAns);vlabels();}
-  }catch(e){out.innerHTML='<div class="status">'+esc(e.message==='busy'?u.busy:u.err)+'</div>';}
+  }catch(e){out.innerHTML='<div class="status">'+esc(e.message==='busy'?u.busy:u.err)+(location.search.includes('debug=1')?' ['+esc(String(e.message)+' '+String(e.stack||'').slice(0,300))+']':'')+'</div>';}
   finally{busy=false;$('ask').disabled=false;}
 }
 $('ask').onclick=go;
