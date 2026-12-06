@@ -52,6 +52,20 @@ footer{text-align:center;padding:18px 16px 40px;color:var(--soft);font-size:14px
 .mic.on{background:var(--kum);color:#fff7e6}
 .listen{margin-top:10px;min-height:44px;padding:0 16px;background:transparent;border:1.5px solid var(--gold);color:var(--ink);font:inherit;font-size:16px;border-radius:4px;cursor:pointer}
 .vmsg{font-size:14px;color:var(--soft);margin:6px 0 0;min-height:18px}
+.clar{background:var(--paper);border:1px solid var(--gold);border-top:4px solid var(--kum);padding:16px;margin-top:8px;border-radius:4px}
+.clar h2{margin:0 0 10px;font-size:18px;color:var(--kum)}
+.clar p{margin:12px 0 8px;font-weight:600}
+.clar .opts{display:flex;flex-wrap:wrap;gap:8px}
+.clar .opts button{min-height:44px;padding:0 14px;border:1.5px solid var(--gold);background:#fff9ec;color:var(--ink);font:inherit;font-size:16px;border-radius:22px;cursor:pointer}
+.clar .opts button[aria-pressed=true]{background:var(--kum);color:#fff7e6;border-color:var(--kum)}
+.clar .acts{display:flex;gap:10px;margin-top:16px}
+.clar .acts button{min-height:48px;padding:0 16px;font:inherit;font-size:17px;border-radius:4px;cursor:pointer}
+.clar .acts .pri{flex:1;background:var(--kum);color:#fff7e6;border:0;font-weight:700}
+.clar .acts .sec{background:transparent;border:1px solid var(--gold);color:var(--ink)}
+.modern{background:#eef3ea;border:1px dashed #6a7f5a;padding:14px;margin-top:12px;border-radius:4px}
+.modern h3{margin:0 0 6px;font-size:16px;color:#3f5a2f}
+.modern small{display:block;color:var(--soft);margin-top:6px;font-size:13px}
+.fu{margin-top:14px}.fu h3{font-size:15px;color:var(--soft);margin:0 0 8px;font-weight:600}
 </style></head><body>
 <header>
 <div class="om" aria-hidden="true">ॐ</div>
@@ -127,18 +141,19 @@ async function go(){
   if(busy)return;const q=$('q').value.trim();if(!q)return;const u=UI[L];busy=true;$('ask').disabled=true;const out=$('out');
   const st=m=>{out.innerHTML='<div class="status">'+esc(m)+'</div>';};
   try{
-    st(u.s1);const k=await post('/keywords',{q});
+    if(!skipC&&q.split(/\s+/).length<=7){st(u.s1);let cr=null;try{cr=await post('/clarify',{q,ui:L});}catch(e){}if(cr&&cr.clarify&&cr.questions&&cr.questions.length){showClar(q,cr.questions);return;}}
+    skipC=false;st(u.s1);const k=await post('/keywords',{q});
     st(u.s2);const ps=await search(k.keywords);
     if(!ps.length){out.innerHTML='<div class="answer nf"><h2>'+esc(u.nf)+'</h2><p>'+esc(u.nfh)+'</p></div>';return;}
     st(u.s3);
     const a=await post('/answer',{q,language:k.language,passages:ps.map(p=>({ref:(SRC[p.src]||{}).title+', '+p.loc,text:p.text}))});
     let h='';
-    if(a.found){lastLang=k.language;lastAns=a.answer;h+='<div class="answer"><h2>'+esc(u.ans)+'</h2><p>'+esc(a.answer)+'</p><button class="listen" id="lis" type="button"></button></div>';}
+    if(a.found){lastLang=k.language;lastAns=a.answer;h+='<div class="answer"><h2>'+esc(u.ans)+'</h2><p>'+esc(a.answer)+'</p><button class="listen" id="lis" type="button"></button></div>';if(a.modern){const c=CL[L];h+='<div class="modern"><h3>'+esc(c.mod)+'</h3><p style="margin:0">'+esc(a.modern)+'</p><small>'+esc(c.modn)+'</small></div>';}if(a.followups&&a.followups.length){h+='<div class="fu"><h3>'+esc(CL[L].fu)+'</h3><div class="chips" id="fuc">'+a.followups.map((f,i)=>'<button type="button" data-i="'+i+'">'+esc(f)+'</button>').join('')+'</div></div>';FU=a.followups;}}
     else{h+='<div class="answer nf"><h2>'+esc(u.nf)+'</h2><p>'+esc(u.nfh)+'</p></div>';}
     const show=a.found?ps.map((p,i)=>[p,i+1]).filter(x=>a.cites.includes(x[1])):ps.map((p,i)=>[p,i+1]).slice(0,3);
     h+='<div class="src"><h2>'+esc(u.src)+'</h2>';
     show.forEach(([p,n])=>{const s=SRC[p.src]||{title:p.src,ed:''};h+='<details class="card"><summary><span class="n">'+n+'</span><span class="ref">'+esc(s.title)+'<small>'+esc(s.ed)+' | '+esc(p.loc)+'</small></span></summary><div class="txt">'+esc(p.text)+'</div></details>';});
-    h+='</div>';out.innerHTML=h;if($('lis')){$('lis').onclick=()=>speak(lastAns);vlabels();}
+    h+='</div>';out.innerHTML=h;if($('fuc'))$('fuc').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value=FU[+b.dataset.i];skipC=true;window.scrollTo({top:0,behavior:'smooth'});go();});if($('lis')){$('lis').onclick=()=>speak(lastAns);vlabels();}
   }catch(e){out.innerHTML='<div class="status">'+esc(e.message==='busy'?u.busy:u.err)+'</div>';}
   finally{busy=false;$('ask').disabled=false;}
 }
@@ -186,4 +201,19 @@ function speak(text){
 }
 if(window.speechSynthesis)speechSynthesis.getVoices();
 vlabels();
+
+const CL={te:{any:'ఇలాగే సమాధానం ఇవ్వండి',go:'సమాధానం ఇవ్వండి',h:'మరింత స్పష్టత కోసం',mod:'ఈ కాలపు ఉదాహరణ (గ్రంథంలో ఉన్నది కాదు)',modn:'ఇది యంత్రం ఇచ్చిన ఊహాత్మక ఉదాహరణ. ఏ గ్రంథం దీనిని చెప్పలేదు.',fu:'తరువాత ఇవి అడగవచ్చు'},
+hi:{any:'ऐसे ही उत्तर दें',go:'उत्तर दें',h:'थोड़ा और स्पष्ट करें',mod:'आज का उदाहरण (ग्रंथ में नहीं है)',modn:'यह मशीन द्वारा दिया गया उदाहरण है। किसी ग्रंथ ने यह नहीं कहा।',fu:'आगे यह पूछ सकते हैं'},
+en:{any:'Answer as it is',go:'Answer',h:'To make it clearer',mod:'A modern example (not from the text)',modn:'This is a machine-written illustration. No scripture says this.',fu:'You could ask next'}};
+var skipC=false,FU=[];
+function showClar(q,qs){
+  const c=CL[L],out=$('out');const sel=qs.map(()=>null);
+  let h='<div class="clar"><h2>'+esc(c.h)+'</h2>';
+  qs.forEach((x,i)=>{h+='<p>'+esc(x.q)+'</p><div class="opts" data-i="'+i+'">'+x.options.map((o,j)=>'<button type="button" aria-pressed="false" data-j="'+j+'">'+esc(o)+'</button>').join('')+'</div>';});
+  h+='<div class="acts"><button class="pri" id="cgo" type="button">'+esc(c.go)+'</button><button class="sec" id="cany" type="button">'+esc(c.any)+'</button></div></div>';
+  out.innerHTML=h;
+  out.querySelectorAll('.opts').forEach(d=>d.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+d.dataset.i,j=+b.dataset.j;sel[i]=sel[i]===j?null:j;d.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',sel[i]===+x.dataset.j));}));
+  $('cany').onclick=()=>{skipC=true;go();};
+  $('cgo').onclick=()=>{const add=sel.map((j,i)=>j===null?'':qs[i].options[j]).filter(Boolean);if(add.length)$('q').value=q+' ('+add.join(', ')+')';skipC=true;go();};
+}
 </script></body></html>
