@@ -187,7 +187,7 @@ async function go(){
   try{
     if(!skipC&&q.split(/\s+/).length<=7){st(u.s1);let cr=null;try{cr=await post('/clarify',{q,ui:L,lang:AL()});}catch(e){}if(cr&&cr.clarify&&cr.questions&&cr.questions.length){showClar(q,cr.questions);return;}}
     skipC=false;st(u.s1);const k=await post('/keywords',{q});
-    st(u.s2);const ps=await search(k.keywords);
+    st(u.s2);let ps=await search(k.keywords);if(k.counter&&k.counter.length){try{const cp=await search(k.counter);const have=new Set(ps.map(x=>x.id));const add=cp.filter(x=>!have.has(x.id)).slice(0,2);if(add.length){ps=ps.slice(0,6-add.length).concat(add);}}catch(e){}}
     if(!ps.length&&!k.life){out.innerHTML='<div class="answer nf"><h2>'+esc(u.nf)+'</h2><p>'+esc(u.nfh)+'</p></div>';return;}
     st(u.s3);
     const a=await post('/answer',{q,language:(AL()||k.language),life:!!k.life,passages:ps.map(p=>({ref:(SRC[p.src]||{}).title+', '+p.loc,text:p.text}))});
