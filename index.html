@@ -72,40 +72,77 @@ footer{text-align:center;padding:18px 16px 40px;color:var(--soft);font-size:14px
 .vc img{width:128px;height:72px;object-fit:cover;border-radius:3px;flex:none;background:#ddd}.vc b{display:block;font-size:15px;line-height:1.3}.vc small{color:var(--soft);font-size:13px}
 .alang select,#alang2{min-width:0;max-width:100%;box-sizing:border-box}.alang label{flex:none}html,body{overflow-x:hidden}
 .bgmrow{text-align:center;margin:6px 0 0}#bgm{min-height:40px;padding:0 16px;border:1px solid var(--gold);background:transparent;color:var(--ink);font:inherit;font-size:15px;border-radius:20px;cursor:pointer}#bgm[aria-pressed=true]{background:var(--kum);color:#fff7e6;border-color:var(--kum)}
+
+.mic{display:flex;align-items:center;justify-content:center;gap:8px;min-width:132px}
+.ask{font-size:20px}
+.vmsg{margin:10px 0 0;font-size:16px;color:var(--soft);min-height:0}
+.vmsg:empty{display:none}
+.vmsg.rec,.vmsg.work,.vmsg.ok,.vmsg.err{padding:12px 14px;border-radius:4px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.vmsg.rec{border-color:var(--kum);background:#fbe9e2}
+.vmsg.rec:before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--kum);margin-right:10px;vertical-align:middle;animation:pul 1s infinite}
+@keyframes pul{50%{opacity:.25;transform:scale(.7)}}
+.vmsg.err{border-color:#b5651d;background:#fff1de}
+.vmsg.ok{border-color:#6a7f5a;background:#eef3ea}
+.mic.on{background:var(--kum);color:#fff7e6}
+.ask.pulse{box-shadow:0 0 0 4px #d27d2288}
+.more{margin-top:26px;border-top:1px solid var(--line);padding-top:6px}
+.more>summary{cursor:pointer;min-height:44px;color:var(--soft);font-weight:600;display:flex;align-items:center}
+.fold{margin:12px 0;border:1px solid var(--line);background:var(--paper);border-radius:3px}
+.fold>summary{cursor:pointer;min-height:48px;padding:10px 14px;color:var(--kum);font-weight:600;display:flex;align-items:center;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary:after{content:'+';margin-left:auto;font-size:22px;color:var(--gold)}
+.fold[open]>summary:after{content:'\2212'}
+.fold>.fb{padding:0 14px 14px}
+.fold .modern{margin:0;border:0;padding:0;background:none}
+.fold .vids{margin:0}
+.fold .card{background:#fffaf0}
+.sub{font-size:16px}
+.ex{margin-top:20px}
+.chips.small button{font-size:16px}
+.practical{background:#eef3ea;border:1px solid #6a7f5a;border-radius:4px;padding:14px;margin-top:12px}
+.practical h3{margin:0 0 8px;font-size:17px;color:#3f5a2f}
+.practical ol{margin:0;padding-left:1.2em}
+.practical small{display:block;color:var(--soft);margin-top:8px;font-size:13px}
 </style></head><body>
 <header>
 <div class="om" aria-hidden="true">ॐ</div>
 <h1 id="t_title">శాస్త్ర దర్శిని</h1>
-<p class="sub" id="t_sub">పురాణాలు, వేదాలు, ఉపనిషత్తులు, రామాయణం, గీత, మనుస్మృతి నుంచి మాత్రమే సమాధానం</p>
-<div class="bgmrow"><button id="bgm" type="button" aria-pressed="false"></button></div><div class="langbar" role="group" aria-label="Language"><button data-l="te" aria-pressed="true">తెలుగు</button><button data-l="hi" aria-pressed="false">हिन्दी</button><button data-l="en" aria-pressed="false">English</button></div>
+<p class="sub" id="t_sub"></p>
+<div class="langbar" role="group" aria-label="Language"><button data-l="te" aria-pressed="true">తెలుగు</button><button data-l="hi" aria-pressed="false">हिन्दी</button><button data-l="en" aria-pressed="false">English</button></div>
 </header>
 <main>
-<label class="q" for="q" id="t_label">మీ ప్రశ్న</label>
+<label class="q" for="q" id="t_label">Your question</label>
 <textarea id="q" maxlength="400" rows="3" lang=""></textarea>
-<div class="alang"><label for="alang" id="t_al">Answer language</label><select id="alang"><option value="">Same as my question</option><option value="Telugu">తెలుగు Telugu</option><option value="Hindi">हिन्दी Hindi</option><option value="English">English</option><option value="Tamil">தமிழ் Tamil</option><option value="Kannada">ಕನ್ನಡ Kannada</option><option value="Malayalam">മലയാളം Malayalam</option><option value="Marathi">मराठी Marathi</option><option value="Bengali">বাংলা Bengali</option><option value="Gujarati">ગુજરાતી Gujarati</option><option value="Punjabi">ਪੰਜਾਬੀ Punjabi</option><option value="Odia">ଓଡ଼ିଆ Odia</option><option value="Urdu">اردو Urdu</option><option value="Nepali">नेपाली Nepali</option><option value="Spanish">Español Spanish</option><option value="French">Français French</option><option value="German">Deutsch German</option><option value="Portuguese">Português Portuguese</option><option value="Italian">Italiano Italian</option><option value="Russian">Русский Russian</option><option value="Arabic">العربية Arabic</option><option value="Indonesian">Bahasa Indonesia Indonesian</option><option value="Japanese">日本語 Japanese</option><option value="Korean">한국어 Korean</option><option value="Chinese">中文 Chinese</option><option value="__other">Any other language (type its name)</option></select></div><input id="alang2" type="text" maxlength="30" placeholder="e.g. Swahili, Tagalog, Sinhala, Tibetan, Welsh" style="display:none;width:100%;min-height:44px;padding:0 10px;margin:0 0 8px;border:1.5px solid var(--gold);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;border-radius:4px"><div class="vmsg" id="vmsg" aria-live="polite"></div><div class="row"><button class="mic" id="mic" type="button" aria-label="mic">Mic</button><button class="ask" id="ask">అడగండి</button><button class="clear" id="clr">తుడిచివేయి</button></div>
-<div class="ex" id="t_ex">ఉదాహరణలు</div>
+<div class="vmsg" id="vmsg" aria-live="polite"></div>
+<div class="row"><button class="mic" id="mic" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="miclab">Speak</span></button><button class="ask" id="ask">Ask</button></div>
+<div class="ex" id="t_ex">Examples</div>
 <div class="chips" id="chips"></div>
 <div id="out" aria-live="polite"></div>
-<details class="lib"><summary id="t_lib">ఈ సేవ ఏ గ్రంథాలను చదువుతుంది</summary><ul id="liblist"></ul></details>
+<details class="more" id="more"><summary id="t_more">More options</summary>
+<div class="alang"><label for="alang" id="t_al">Answer language</label><select id="alang"><option value="">Same as my question</option><option value="Telugu">తెలుగు Telugu</option><option value="Hindi">हिन्दी Hindi</option><option value="English">English</option><option value="Tamil">தமிழ் Tamil</option><option value="Kannada">ಕನ್ನಡ Kannada</option><option value="Malayalam">മലയാളം Malayalam</option><option value="Marathi">मराठी Marathi</option><option value="Bengali">বাংলা Bengali</option><option value="Gujarati">ગુજરાતી Gujarati</option><option value="Punjabi">ਪੰਜਾਬੀ Punjabi</option><option value="Odia">ଓଡ଼ିଆ Odia</option><option value="Urdu">اردو Urdu</option><option value="Nepali">नेपाली Nepali</option><option value="Spanish">Español Spanish</option><option value="French">Français French</option><option value="German">Deutsch German</option><option value="Portuguese">Português Portuguese</option><option value="Italian">Italiano Italian</option><option value="Russian">Русский Russian</option><option value="Arabic">العربية Arabic</option><option value="Indonesian">Bahasa Indonesia Indonesian</option><option value="Japanese">日本語 Japanese</option><option value="Korean">한국어 Korean</option><option value="Chinese">中文 Chinese</option><option value="__other">Any other language (type its name)</option></select></div><input id="alang2" type="text" maxlength="30" placeholder="e.g. Swahili, Tagalog, Sinhala, Tibetan, Welsh" style="display:none;width:100%;min-height:44px;padding:0 10px;margin:0 0 8px;border:1.5px solid var(--gold);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;border-radius:4px">
+<div class="bgmrow"><button id="bgm" type="button" aria-pressed="false"></button></div>
+<div class="bgmrow"><button class="clear" id="clr" type="button">Clear</button></div>
+<details class="lib"><summary id="t_lib">Which texts this reads</summary><ul id="liblist"></ul></details>
+</details>
 <div class="note" id="t_note"></div>
 </main>
 <footer>ITPrior Innovations</footer>
 <script>
 const WORKER='https://dharma-guide.aisivendra.workers.dev';
 const UI={
-te:{title:'శాస్త్ర దర్శిని',sub:'పురాణాలు, వేదాలు, ఉపనిషత్తులు, రామాయణం, గీత, మనుస్మృతి నుంచి మాత్రమే సమాధానం',label:'మీ ప్రశ్న',ask:'అడగండి',clear:'తుడిచివేయి',ex:'ఉదాహరణలు',lib:'ఈ సేవ ఏ గ్రంథాలను చదువుతుంది',
+te:{title:'శాస్త్ర దర్శిని',sub:'శాస్త్రాల నుంచి మీ ధర్మ సందేహానికి సమాధానం',label:'మీ ప్రశ్న',ask:'అడగండి',clear:'తుడిచివేయి',ex:'ఉదాహరణలు',lib:'ఈ సేవ ఏ గ్రంథాలను చదువుతుంది',
  ph:'మీ ప్రశ్న ఇక్కడ రాయండి. ఏ భాషలో అయినా అడగవచ్చు.',
  chips:['ప్రహ్లాదుని కథ ఏమిటి?','ధర్మం అంటే ఏమిటి?','సత్యం గురించి మనుస్మృతి ఏమి చెబుతుంది?','కర్మ యోగం అంటే ఏమిటి?'],
  s1:'ప్రశ్నను అర్థం చేసుకుంటున్నాం...',s2:'గ్రంథాలలో వెతుకుతున్నాం...',s3:'గ్రంథ భాగాల నుంచి సమాధానం తయారవుతోంది...',ans:'సమాధానం',src:'ఆధారాలు (గ్రంథ భాగాలు)',
  nf:'ఈ ప్రశ్నకు సమాధానం మా గ్రంథాలలో కనబడలేదు.',nfh:'వేరే పదాలతో లేదా మరింత స్పష్టంగా అడగండి. క్రింది భాగాలు దగ్గరగా ఉన్నవి కానీ సమాధానం ఇవ్వవు.',busy:'ఇప్పుడు సేవ బిజీగా ఉంది. కొద్ది సేపటి తర్వాత మళ్లీ ప్రయత్నించండి.',err:'ఏదో తప్పు జరిగింది. మళ్లీ ప్రయత్నించండి.',
  note:'సమాధానాలు పాత ఆంగ్ల అనువాదాల (పబ్లిక్ డొమైన్) భాగాల నుంచి యంత్రం తయారు చేస్తుంది. స్కాన్ చేసిన పుస్తకాల్లో తప్పులు ఉండవచ్చు; అధ్యాయ సంఖ్య సుమారు మాత్రమే. ముఖ్యమైన నిర్ణయాలకు పండితులను సంప్రదించండి.'},
-hi:{title:'शास्त्र दर्शिनी',sub:'उत्तर केवल पुराण, वेद, उपनिषद, रामायण, गीता और मनुस्मृति के पाठ से',label:'आपका प्रश्न',ask:'पूछें',clear:'मिटाएँ',ex:'उदाहरण',lib:'यह सेवा कौन से ग्रंथ पढ़ती है',
+hi:{title:'शास्त्र दर्शिनी',sub:'अपने धर्म-संदेह का उत्तर शास्त्रों से',label:'आपका प्रश्न',ask:'पूछें',clear:'मिटाएँ',ex:'उदाहरण',lib:'यह सेवा कौन से ग्रंथ पढ़ती है',
  ph:'अपना प्रश्न यहाँ लिखें। किसी भी भाषा में पूछ सकते हैं।',
  chips:['प्रह्लाद की कथा क्या है?','धर्म का क्या अर्थ है?','मनुस्मृति सत्य के बारे में क्या कहती है?','कर्म योग क्या है?'],
  s1:'प्रश्न समझ रहे हैं...',s2:'ग्रंथों में खोज रहे हैं...',s3:'ग्रंथ के अंशों से उत्तर बन रहा है...',ans:'उत्तर',src:'आधार (ग्रंथ के अंश)',
  nf:'इस प्रश्न का उत्तर हमारे ग्रंथों में नहीं मिला।',nfh:'अलग शब्दों में या और स्पष्ट पूछें। नीचे के अंश निकट हैं पर उत्तर नहीं देते।',busy:'सेवा अभी व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।',err:'कुछ गड़बड़ हुई। फिर कोशिश करें।',
  note:'उत्तर पुराने अंग्रेज़ी अनुवादों (सार्वजनिक डोमेन) के अंशों से मशीन द्वारा बनते हैं। स्कैन की गई पुस्तकों में त्रुटियाँ हो सकती हैं; अध्याय संख्या लगभग है। महत्वपूर्ण निर्णयों के लिए विद्वानों से पूछें।'},
-en:{title:'Shastra Darshini',sub:'Answers only from the Puranas, Vedas, Upanishads, Ramayana, Mahabharata, Gita and Manu Smriti',label:'Your question',ask:'Ask',clear:'Clear',ex:'Examples',lib:'Which texts this reads',
+en:{title:'Shastra Darshini',sub:'Ask a dharma question. Answers come from the shastras, with book names.',label:'Your question',ask:'Ask',clear:'Clear',ex:'Examples',lib:'Which texts this reads',
  ph:'Write your question here. You can ask in any language.',
  chips:['What is the story of Prahlada?','What does dharma mean?','What does Manu say about truthfulness?','What is karma yoga?'],
  s1:'Understanding the question...',s2:'Searching the texts...',s3:'Writing an answer from the passages...',ans:'Answer',src:'Sources (passages from the texts)',
@@ -115,12 +152,13 @@ en:{title:'Shastra Darshini',sub:'Answers only from the Puranas, Vedas, Upanisha
 let L='te';
 const $=id=>document.getElementById(id);
 let SRC={};
-function ui(){const u=UI[L];document.documentElement.lang=L;$('t_title').textContent=u.title;$('t_sub').textContent=u.sub;$('t_label').textContent=u.label;$('ask').textContent=u.ask;$('clr').textContent=u.clear;$('t_ex').textContent=u.ex;$('t_lib').textContent=u.lib;$('q').placeholder=u.ph;if(typeof vlabels==='function')try{vlabels();}catch(e){}$('t_note').textContent=u.note;document.title=u.title+' | Shastra Darshini';
- $('chips').innerHTML='';u.chips.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{$('q').value=c;go();};$('chips').appendChild(b);});
+const MORE={te:'మరిన్ని ఎంపికలు',hi:'और विकल्प',en:'More options'};
+function ui(){const u=UI[L];document.documentElement.lang=L;$('t_title').textContent=u.title;$('t_sub').textContent=u.sub;$('t_label').textContent=u.label;$('ask').textContent=u.ask;$('clr').textContent=u.clear;$('t_ex').textContent=u.ex;$('t_lib').textContent=u.lib;$('t_more').textContent=MORE[L];$('q').placeholder=u.ph;if(typeof vlabels==='function')try{vlabels();}catch(e){}$('t_note').textContent=u.note;document.title=u.title+' | Shastra Darshini';
+ $('chips').innerHTML='';u.chips.slice(0,3).forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{$('q').value=c;go();};$('chips').appendChild(b);});
  document.querySelectorAll('.langbar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));}
 document.querySelectorAll('.langbar button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('sd-lang',L)}catch(e){};ui();});
 try{const s=localStorage.getItem('sd-lang');if(UI[s])L=s;}catch(e){}
-$('clr').onclick=()=>{$('q').value='';$('out').innerHTML='';$('q').focus();};
+$('clr').onclick=()=>{$('q').value='';$('out').innerHTML='';$('chips').style.display='';$('t_ex').style.display='';setV('');$('q').focus();};
 // ---- retrieval
 const STOP=new Set("a an the and or of to in on at by for with from as is are was were be been being it its this that these those he she they them his her their you we our your not but if then so than too very can could will would shall should may might must do does did have has had which who whom whose what when where why how there here into out up down over under again further once also such only own same just about against between through during before after above below said say says unto thee thou thy thine hath doth".split(' '));
 function stem(w){if(w.length>4&&w.endsWith('ies'))return w.slice(0,-3)+'y';if(w.length>3&&w.endsWith('s')&&!w.endsWith('ss'))return w.slice(0,-1);return w;}
@@ -153,13 +191,19 @@ async function go(){
     if(!ps.length&&!k.life){out.innerHTML='<div class="answer nf"><h2>'+esc(u.nf)+'</h2><p>'+esc(u.nfh)+'</p></div>';return;}
     st(u.s3);
     const a=await post('/answer',{q,language:(AL()||k.language),life:!!k.life,passages:ps.map(p=>({ref:(SRC[p.src]||{}).title+', '+p.loc,text:p.text}))});
-    let h='';
-    if(a.found||a.life){lastLang=(AL()||k.language);lastAns=a.answer;h+='<div class="answer"><h2>'+esc(u.ans)+'</h2>'+a.answer.split(/\n\s*\n|\\n\\n/).filter(x=>x.trim()).map(x=>'<p>'+esc(x.trim())+'</p>').join('')+'<button class="listen" id="lis" type="button"></button></div>';if(a.practical&&a.practical.length){h+='<div class="modern prac"><h3>'+esc(CL[L].pr)+'</h3><ol style="margin:0;padding-left:1.2em">'+a.practical.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><small>'+esc(CL[L].prn)+'</small></div>';}if(a.modern){const c=CL[L];h+='<div class="modern"><h3>'+esc(c.mod)+'</h3><p style="margin:0">'+esc(a.modern)+'</p><small>'+esc(c.modn)+'</small></div>';}if(a.followups&&a.followups.length){h+='<div class="fu"><h3>'+esc(CL[L].fu)+'</h3><div class="chips" id="fuc">'+a.followups.map((f,i)=>'<button type="button" data-i="'+i+'">'+esc(f)+'</button>').join('')+'</div></div>';FU=a.followups;}}
+    let h='';const c=CL[L];
+    if(a.found||a.life){lastLang=(AL()||k.language);lastAns=a.answer;h+='<div class="answer"><h2>'+esc(u.ans)+'</h2>'+a.answer.split(/\n\s*\n|\\n\\n/).filter(x=>x.trim()).map(x=>'<p>'+esc(x.trim())+'</p>').join('')+'<button class="listen" id="lis" type="button"></button></div>';
+      if(a.practical&&a.practical.length){h+='<div class="practical"><h3>'+esc(c.pr)+'</h3><ol>'+a.practical.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><small>'+esc(c.prn)+'</small></div>';}
+      if(a.followups&&a.followups.length){h+='<div class="fu"><h3>'+esc(c.fu)+'</h3><div class="chips" id="fuc">'+a.followups.map((f,i)=>'<button type="button" data-i="'+i+'">'+esc(f)+'</button>').join('')+'</div></div>';FU=a.followups;}
+      if(a.modern){h+='<details class="fold"><summary>'+esc(c.mod)+'</summary><div class="fb"><p style="margin:0">'+esc(a.modern)+'</p><small style="display:block;color:var(--soft);margin-top:6px">'+esc(c.modn)+'</small></div></details>';}}
     else{h+='<div class="answer nf"><h2>'+esc(u.nf)+'</h2><p>'+esc(u.nfh)+'</p></div>';}
     const show=(a.found||a.life)?ps.map((p,i)=>[p,i+1]).filter(x=>a.cites.includes(x[1])):ps.map((p,i)=>[p,i+1]).slice(0,3);
-    h+='<div class="src"><h2>'+esc(u.src)+'</h2>';
+    const names=[...new Set(show.map(([p])=>(SRC[p.src]||{title:p.src}).title))];
+    h+='<details class="fold"><summary>'+esc(u.src)+(names.length?': '+esc(names.join(', ')):'')+'</summary><div class="fb">';
     show.forEach(([p,n])=>{const s=SRC[p.src]||{title:p.src,ed:''};h+='<details class="card"><summary><span class="n">'+n+'</span><span class="ref">'+esc(s.title)+'<small>'+esc(s.ed)+' | '+esc(p.loc)+'</small></span></summary><div class="txt">'+esc(p.text)+'</div></details>';});
-    h+='</div>';out.innerHTML=h;if(a.found)loadVideos(q,k.keywords,(AL()||k.language));if($('fuc'))$('fuc').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value=FU[+b.dataset.i];skipC=true;window.scrollTo({top:0,behavior:'smooth'});go();});if($('lis')){$('lis').onclick=()=>speak(lastAns);vlabels();}
+    h+='</div></details>';
+    out.innerHTML=h;$('chips').style.display='none';$('t_ex').style.display='none';setV('');
+    const first=out.querySelector('.answer');if(first)first.scrollIntoView({behavior:'smooth',block:'start'});if(a.found)loadVideos(q,k.keywords,(AL()||k.language));if($('fuc'))$('fuc').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value=FU[+b.dataset.i];skipC=true;window.scrollTo({top:0,behavior:'smooth'});go();});if($('lis')){$('lis').onclick=()=>speak(lastAns);vlabels();}
   }catch(e){out.innerHTML='<div class="status">'+esc(e.message==='busy'?u.busy:u.err)+'</div>';}
   finally{busy=false;$('ask').disabled=false;}
 }
@@ -174,28 +218,37 @@ en:{mic:'Speak',stop:'Stop',lis:'Listen',lstop:'Stop',nomic:'Microphone is block
 const BCP={nepali:'ne-NP',urdu:'ur-PK',spanish:'es-ES',french:'fr-FR',german:'de-DE',portuguese:'pt-BR',italian:'it-IT',russian:'ru-RU',arabic:'ar-SA',indonesian:'id-ID',japanese:'ja-JP',korean:'ko-KR',chinese:'zh-CN',telugu:'te-IN',hindi:'hi-IN',english:'en-IN',tamil:'ta-IN',kannada:'kn-IN',malayalam:'ml-IN',marathi:'mr-IN',bengali:'bn-IN',gujarati:'gu-IN',punjabi:'pa-IN',odia:'or-IN',sanskrit:'hi-IN'};
 const UL={te:'te-IN',hi:'hi-IN',en:'en-IN'};
 function AL(){const v=$('alang').value;if(v==='__other')return ($('alang2').value||'').replace(/[^\p{L} \-()]/gu,'').trim().slice(0,30);return v;}
-function vm(t){$('vmsg').textContent=t||'';}
-function vlabels(){const v=VT[L];const m=$('mic');m.textContent=rec?v.stop:v.mic;m.classList.toggle('on',!!rec);const l=$('lis');if(l)l.textContent=speaking?v.lstop:v.lis;}
+function setV(kind,t){const p=$('vmsg');p.className='vmsg'+(kind?' '+kind:'');p.textContent=t||'';}
+function vm(t){setV(t?'err':'',t);}
+function vlabels(){const v=VT[L];$('miclab').textContent=rec?v.stop:v.mic;$('mic').classList.toggle('on',!!rec);const l=$('lis');if(l)l.textContent=speaking?v.lstop:v.lis;}
 var rec=null,speaking=false,lastLang='',lastAns='';
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-function done(t){if(t){$('q').value=t;vm('');go();}else vm(VT[L].none);}
-async function fallback(){
-  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mt=['audio/webm;codecs=opus','audio/mp4','audio/ogg'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!mt)throw 0;
-    const mr=new MediaRecorder(st,{mimeType:mt});const ch=[];mr.ondataavailable=e=>ch.push(e.data);
-    rec={stop:()=>mr.stop()};vlabels();vm(VT[L].hear);
-    mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());rec=null;vlabels();const b=new Blob(ch,{type:mt});vm(VT[L].tr);
-      try{const r=await fetch(WORKER+'/transcribe',{method:'POST',headers:{'content-type':mt},body:b});if(!r.ok)throw 0;const j=await r.json();done((j.text||'').trim());}catch(e){vm(UI[L].busy);}};
-    setTimeout(()=>{if(rec)mr.stop();},12000);mr.start();
-  }catch(e){rec=null;vlabels();vm(VT[L].nomic);}
+VT.te.hear2='వింటున్నాం... ఇప్పుడు మాట్లాడండి. పూర్తయ్యాక ఆపండి నొక్కండి.';VT.te.chk='పై పాఠం సరిచూసి, అడగండి నొక్కండి.';VT.te.blocked='మైక్ అనుమతి లేదు. బ్రౌజర్ సెట్టింగ్స్‌లో మైక్‌ను అనుమతించండి, లేదా ప్రశ్న రాయండి.';VT.te.fail='అర్థం కాలేదు. ఫోన్‌కు దగ్గరగా మాట్లాడండి లేదా రాయండి.';
+VT.hi.hear2='सुन रहे हैं... अब बोलिए। पूरा होने पर रुकिए दबाएँ।';VT.hi.chk='ऊपर का पाठ जाँचें, फिर उत्तर दें दबाएँ।';VT.hi.blocked='माइक की अनुमति नहीं है। ब्राउज़र सेटिंग में माइक की अनुमति दें, या प्रश्न लिखें।';VT.hi.fail='समझ नहीं आया। फ़ोन के पास बोलें या लिखें।';
+VT.en.hear2='Listening... speak now. Tap Stop when you finish.';VT.en.chk='Check the text above, then tap Ask.';VT.en.blocked='Microphone is blocked. Allow the microphone in the browser settings, or type your question.';VT.en.fail='Could not understand. Speak closer to the phone, or type.';
+function done(t){if(t){$('q').value=t;setV('ok',VT[L].chk);$('ask').classList.add('pulse');$('q').focus();}else setV('err',VT[L].fail);}
+$('q').addEventListener('input',()=>$('ask').classList.remove('pulse'));
+async function startRec(){
+  let st;
+  try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});}catch(e){rec=null;vlabels();setV('err',VT[L].blocked);return;}
+  const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+  if(!mt){st.getTracks().forEach(t=>t.stop());rec=null;vlabels();setV('err',VT[L].blocked);return;}
+  const mr=new MediaRecorder(st,{mimeType:mt});const ch=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data);};
+  let heard=false,quiet=0,t0=Date.now(),timer=null,ac=null;
+  try{ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaStreamSource(st);const an=ac.createAnalyser();an.fftSize=1024;src.connect(an);const buf=new Uint8Array(an.fftSize);
+    timer=setInterval(()=>{an.getByteTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;s+=v*v;}const r=Math.sqrt(s/buf.length);
+      if(r>0.03){heard=true;quiet=0;}else{quiet+=100;}
+      const el=Date.now()-t0;if((heard&&quiet>=1800)||el>25000||(!heard&&el>9000))mr.stop();},100);}catch(e){timer=setTimeout(()=>mr.stop(),10000);heard=true;}
+  rec={stop:()=>mr.stop()};vlabels();setV('rec',VT[L].hear2);
+  mr.onstop=async()=>{clearInterval(timer);clearTimeout(timer);try{ac&&ac.close();}catch(e){}st.getTracks().forEach(t=>t.stop());rec=null;vlabels();
+    if(!heard){setV('err',VT[L].none);return;}
+    setV('work',VT[L].tr);
+    try{const bl=new Blob(ch,{type:mt});const r=await fetch(WORKER+'/transcribe?lang='+L,{method:'POST',headers:{'content-type':mt},body:bl});if(!r.ok)throw 0;const j=await r.json();done((j.text||'').trim());}catch(e){setV('err',UI[L].busy);}};
+  mr.start(250);
 }
 $('mic').onclick=()=>{
   if(rec){rec.stop();return;}
-  if(!SR){fallback();return;}
-  const r=new SR();r.lang=UL[L];r.interimResults=false;r.maxAlternatives=1;let got='';
-  r.onresult=e=>{got=e.results[0][0].transcript;};
-  r.onerror=e=>{rec=null;vlabels();if(e.error==='not-allowed'||e.error==='service-not-allowed'){vm(VT[L].nomic);}else if(e.error==='no-speech'){vm(VT[L].none);}else{vm('');fallback();}};
-  r.onend=()=>{if(rec){rec=null;vlabels();if(got)done(got.trim());}};
-  rec={stop:()=>r.stop()};vlabels();vm(VT[L].hear);try{r.start();}catch(e){rec=null;vlabels();fallback();}
+  if(!navigator.mediaDevices||!window.MediaRecorder){setV('err',VT[L].blocked);return;}
+  rec={stop:()=>{}};vlabels();startRec();
 };
 function speak(text){
   const ss=window.speechSynthesis;if(!ss){vm(VT[L].nov);return;}
@@ -231,9 +284,9 @@ const LC={telugu:'te',hindi:'hi',english:'en',tamil:'ta',kannada:'kn',malayalam:
 async function loadVideos(q,kws,lang){
   try{const r=await post('/videos',{q,keywords:kws,lang:LC[(lang||'').toLowerCase()]||'en'});
     if(!r.videos||!r.videos.length)return;const c=CL[L];
-    let h='<div class="vids"><h2>'+esc(c.vid)+'</h2><p class="vn">'+esc(c.vn)+'</p>';
+    let h='<details class="fold"><summary>'+esc(c.vid)+'</summary><div class="fb"><div class="vids"><p class="vn">'+esc(c.vn)+'</p>';
     r.videos.forEach(v=>{h+='<a class="vc" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+encodeURIComponent(v.id)+'"><img loading="lazy" alt="" src="'+esc(v.thumb)+'"><span><b>'+esc(v.title)+'</b><small>'+esc(v.channel)+' | '+v.mins+' min</small></span></a>';});
-    h+='</div>';const d=document.createElement('div');d.innerHTML=h;$('out').appendChild(d);
+    h+='</div></div></details>';const d=document.createElement('div');d.innerHTML=h;$('out').appendChild(d);
   }catch(e){}
 }
 
