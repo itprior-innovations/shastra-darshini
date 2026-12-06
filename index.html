@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="te"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>శాస్త్ర దర్శిని | Shastra Darshini</title>
+<meta name="description" content="Ask about the Puranas, Vedas, Upanishads, Ramayana, Gita and Manu Smriti. Answers come only from the texts, with the source shown.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f6ecd6;--paper:#fbf4e3;--ink:#33200f;--kum:#9a2a18;--saff:#d27d22;--gold:#b0822a;--line:#dcc79c;--soft:#7a6446}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Noto Serif Telugu','Noto Serif Devanagari','EB Garamond',Georgia,serif;font-size:18px;line-height:1.65}
+body:before{content:'';display:block;height:10px;background:repeating-linear-gradient(90deg,var(--kum) 0 18px,var(--saff) 18px 30px,var(--gold) 30px 36px)}
+header{text-align:center;padding:22px 16px 10px;border-bottom:1px solid var(--line);background:linear-gradient(#fbf4e3,#f6ecd6)}
+.om{font-family:'Noto Serif Devanagari',serif;color:var(--kum);font-size:34px;line-height:1}
+h1{margin:6px 0 2px;font-size:28px;font-weight:700;color:var(--kum);letter-spacing:.01em}
+.sub{margin:0;color:var(--soft);font-size:16px}
+.langbar{display:flex;gap:8px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}
+.langbar button{min-height:44px;min-width:76px;padding:6px 14px;border:1px solid var(--gold);background:transparent;color:var(--ink);font:inherit;font-size:16px;border-radius:4px;cursor:pointer}
+.langbar button[aria-pressed=true]{background:var(--kum);color:#fff7e6;border-color:var(--kum)}
+main{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+label.q{display:block;font-weight:600;margin:6px 0 8px;font-size:18px}
+textarea{width:100%;min-height:104px;padding:14px;border:1.5px solid var(--gold);background:var(--paper);color:var(--ink);font:inherit;font-size:18px;border-radius:4px;resize:vertical}
+textarea:focus{outline:3px solid #d27d2255;border-color:var(--kum)}
+.row{display:flex;gap:10px;margin:12px 0}
+.ask{flex:1;min-height:52px;background:var(--kum);color:#fff7e6;border:0;border-radius:4px;font:inherit;font-weight:700;font-size:19px;cursor:pointer}
+.ask:disabled{opacity:.6}
+.clear{min-height:52px;padding:0 16px;background:transparent;border:1px solid var(--gold);color:var(--ink);font:inherit;font-size:16px;border-radius:4px;cursor:pointer}
+.ex{margin:16px 0 4px;color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:8px 14px;background:var(--paper);border:1px solid var(--line);border-radius:22px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;text-align:left}
+.status{margin:18px 0;padding:14px;border-left:4px solid var(--saff);background:var(--paper);color:var(--soft)}
+.answer{margin:22px 0 8px;padding:18px 18px 14px;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--kum);border-radius:2px}
+.answer h2{margin:0 0 8px;font-size:20px;color:var(--kum)}
+.answer p{margin:0 0 12px;white-space:pre-wrap}
+.nf{border-top-color:var(--soft)}
+.src h2{font-size:19px;color:var(--kum);margin:26px 0 6px}
+.card{margin:10px 0;border:1px solid var(--line);background:#fffaf0;border-radius:2px}
+.card summary{padding:12px 14px;cursor:pointer;min-height:48px;display:flex;gap:10px;align-items:baseline;list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.n{flex:none;display:inline-block;min-width:26px;height:26px;text-align:center;line-height:26px;background:var(--kum);color:#fff7e6;border-radius:50%;font-size:14px;font-family:Georgia,serif}
+.ref{font-weight:600}
+.ref small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.card .txt{padding:0 14px 14px;font-family:'EB Garamond',Georgia,serif;font-size:18px;color:#3f2a16}
+.note{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);font-size:14.5px;line-height:1.55}
+footer{text-align:center;padding:18px 16px 40px;color:var(--soft);font-size:14px}
+.lib{margin-top:26px}
+.lib summary{cursor:pointer;min-height:44px;color:var(--kum);font-weight:600}
+.lib ul{margin:6px 0 0;padding-left:20px;font-size:15.5px}
+@media (min-width:700px){h1{font-size:34px}}
+</style></head><body>
+<header>
+<div class="om" aria-hidden="true">ॐ</div>
+<h1 id="t_title">శాస్త్ర దర్శిని</h1>
+<p class="sub" id="t_sub">పురాణాలు, వేదాలు, ఉపనిషత్తులు, రామాయణం, గీత, మనుస్మృతి నుంచి మాత్రమే సమాధానం</p>
+<div class="langbar" role="group" aria-label="Language"><button data-l="te" aria-pressed="true">తెలుగు</button><button data-l="hi" aria-pressed="false">हिन्दी</button><button data-l="en" aria-pressed="false">English</button></div>
+</header>
+<main>
+<label class="q" for="q" id="t_label">మీ ప్రశ్న</label>
+<textarea id="q" maxlength="400" rows="3" lang=""></textarea>
+<div class="row"><button class="ask" id="ask">అడగండి</button><button class="clear" id="clr">తుడిచివేయి</button></div>
+<div class="ex" id="t_ex">ఉదాహరణలు</div>
+<div class="chips" id="chips"></div>
+<div id="out" aria-live="polite"></div>
+<details class="lib"><summary id="t_lib">ఈ సేవ ఏ గ్రంథాలను చదువుతుంది</summary><ul id="liblist"></ul></details>
+<div class="note" id="t_note"></div>
+</main>
+<footer>ITPrior Innovations</footer>
+<script>
+const WORKER='https://dharma-guide.aisivendra.workers.dev';
+const UI={
+te:{title:'శాస్త్ర దర్శిని',sub:'పురాణాలు, వేదాలు, ఉపనిషత్తులు, రామాయణం, గీత, మనుస్మృతి నుంచి మాత్రమే సమాధానం',label:'మీ ప్రశ్న',ask:'అడగండి',clear:'తుడిచివేయి',ex:'ఉదాహరణలు',lib:'ఈ సేవ ఏ గ్రంథాలను చదువుతుంది',
+ ph:'మీ ప్రశ్న ఇక్కడ రాయండి. ఏ భాషలో అయినా అడగవచ్చు.',
+ chips:['ప్రహ్లాదుని కథ ఏమిటి?','ధర్మం అంటే ఏమిటి?','సత్యం గురించి మనుస్మృతి ఏమి చెబుతుంది?','కర్మ యోగం అంటే ఏమిటి?'],
+ s1:'ప్రశ్నను అర్థం చేసుకుంటున్నాం...',s2:'గ్రంథాలలో వెతుకుతున్నాం...',s3:'గ్రంథ భాగాల నుంచి సమాధానం తయారవుతోంది...',ans:'సమాధానం',src:'ఆధారాలు (గ్రంథ భాగాలు)',
+ nf:'ఈ ప్రశ్నకు సమాధానం మా గ్రంథాలలో కనబడలేదు.',nfh:'వేరే పదాలతో లేదా మరింత స్పష్టంగా అడగండి. క్రింది భాగాలు దగ్గరగా ఉన్నవి కానీ సమాధానం ఇవ్వవు.',busy:'ఇప్పుడు సేవ బిజీగా ఉంది. కొద్ది సేపటి తర్వాత మళ్లీ ప్రయత్నించండి.',err:'ఏదో తప్పు జరిగింది. మళ్లీ ప్రయత్నించండి.',
+ note:'సమాధానాలు పాత ఆంగ్ల అనువాదాల (పబ్లిక్ డొమైన్) భాగాల నుంచి యంత్రం తయారు చేస్తుంది. స్కాన్ చేసిన పుస్తకాల్లో తప్పులు ఉండవచ్చు; అధ్యాయ సంఖ్య సుమారు మాత్రమే. ముఖ్యమైన నిర్ణయాలకు పండితులను సంప్రదించండి.'},
+hi:{title:'शास्त्र दर्शिनी',sub:'उत्तर केवल पुराण, वेद, उपनिषद, रामायण, गीता और मनुस्मृति के पाठ से',label:'आपका प्रश्न',ask:'पूछें',clear:'मिटाएँ',ex:'उदाहरण',lib:'यह सेवा कौन से ग्रंथ पढ़ती है',
+ ph:'अपना प्रश्न यहाँ लिखें। किसी भी भाषा में पूछ सकते हैं।',
+ chips:['प्रह्लाद की कथा क्या है?','धर्म का क्या अर्थ है?','मनुस्मृति सत्य के बारे में क्या कहती है?','कर्म योग क्या है?'],
+ s1:'प्रश्न समझ रहे हैं...',s2:'ग्रंथों में खोज रहे हैं...',s3:'ग्रंथ के अंशों से उत्तर बन रहा है...',ans:'उत्तर',src:'आधार (ग्रंथ के अंश)',
+ nf:'इस प्रश्न का उत्तर हमारे ग्रंथों में नहीं मिला।',nfh:'अलग शब्दों में या और स्पष्ट पूछें। नीचे के अंश निकट हैं पर उत्तर नहीं देते।',busy:'सेवा अभी व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।',err:'कुछ गड़बड़ हुई। फिर कोशिश करें।',
+ note:'उत्तर पुराने अंग्रेज़ी अनुवादों (सार्वजनिक डोमेन) के अंशों से मशीन द्वारा बनते हैं। स्कैन की गई पुस्तकों में त्रुटियाँ हो सकती हैं; अध्याय संख्या लगभग है। महत्वपूर्ण निर्णयों के लिए विद्वानों से पूछें।'},
+en:{title:'Shastra Darshini',sub:'Answers only from the Puranas, Vedas, Upanishads, Ramayana, Gita and Manu Smriti',label:'Your question',ask:'Ask',clear:'Clear',ex:'Examples',lib:'Which texts this reads',
+ ph:'Write your question here. You can ask in any language.',
+ chips:['What is the story of Prahlada?','What does dharma mean?','What does Manu say about truthfulness?','What is karma yoga?'],
+ s1:'Understanding the question...',s2:'Searching the texts...',s3:'Writing an answer from the passages...',ans:'Answer',src:'Sources (passages from the texts)',
+ nf:'The answer to this was not found in the texts we have.',nfh:'Try different words or ask more plainly. The passages below are the closest ones but do not answer it.',busy:'The service is busy right now. Try again in a little while.',err:'Something went wrong. Try again.',
+ note:'Answers are written by a machine from passages of old public-domain English translations. Scanned books can contain errors, and chapter labels are approximate. For important decisions, ask a learned person.'}
+};
+let L='te';
+const $=id=>document.getElementById(id);
+let SRC={};
+function ui(){const u=UI[L];document.documentElement.lang=L;$('t_title').textContent=u.title;$('t_sub').textContent=u.sub;$('t_label').textContent=u.label;$('ask').textContent=u.ask;$('clr').textContent=u.clear;$('t_ex').textContent=u.ex;$('t_lib').textContent=u.lib;$('q').placeholder=u.ph;$('t_note').textContent=u.note;document.title=u.title+' | Shastra Darshini';
+ $('chips').innerHTML='';u.chips.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{$('q').value=c;go();};$('chips').appendChild(b);});
+ document.querySelectorAll('.langbar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));}
+document.querySelectorAll('.langbar button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('sd-lang',L)}catch(e){};ui();});
+try{const s=localStorage.getItem('sd-lang');if(UI[s])L=s;}catch(e){}
+$('clr').onclick=()=>{$('q').value='';$('out').innerHTML='';$('q').focus();};
+// ---- retrieval
+const STOP=new Set("a an the and or of to in on at by for with from as is are was were be been being it its this that these those he she they them his her their you we our your not but if then so than too very can could will would shall should may might must do does did have has had which who whom whose what when where why how there here into out up down over under again further once also such only own same just about against between through during before after above below said say says unto thee thou thy thine hath doth".split(' '));
+function stem(w){if(w.length>4&&w.endsWith('ies'))return w.slice(0,-3)+'y';if(w.length>3&&w.endsWith('s')&&!w.endsWith('ss'))return w.slice(0,-1);return w;}
+function toks(s){return (s.toLowerCase().match(/[a-z]+/g)||[]).filter(w=>w.length>=3&&!STOP.has(w)).map(stem);}
+const T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc(s){let c=0xFFFFFFFF;for(const b of new TextEncoder().encode(s))c=T[(c^b)&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+const cache={};
+async function getj(u){if(cache[u])return cache[u];const r=await fetch(u);if(!r.ok)throw new Error(u);return cache[u]=await r.json();}
+async function search(kws){
+  const terms=[];kws.forEach((k,i)=>{toks(k).forEach(t=>{if(!terms.find(x=>x.t===t))terms.push({t,w:i<2?1.6:1})});});
+  const sh={};await Promise.all(terms.map(async x=>{const s=crc(x.t)%512;sh[s]=sh[s]||getj('idx/'+s+'.json');x.p=((await sh[s])[x.t])||[];}));
+  const sc={};terms.forEach(x=>x.p.forEach(([d,s])=>{sc[d]=(sc[d]||0)+s*x.w;}));
+  // bonus for docs matching several distinct terms
+  const hit={};terms.forEach(x=>x.p.forEach(([d])=>{hit[d]=(hit[d]||0)+1;}));
+  const rank=Object.keys(sc).map(d=>[+d,sc[d]*(1+0.35*(hit[d]-1))]).sort((a,b)=>b[1]-a[1]);
+  const pick=[],per={};
+  for(const [d] of rank){const f=Math.floor(d/64);const p=await getj('psg/'+f+'.json');const x=p[d-f*64];per[x[0]]=per[x[0]]||0;if(per[x[0]]>=3)continue;per[x[0]]++;pick.push({id:d,src:x[0],loc:x[1],text:x[2]});if(pick.length>=6)break;}
+  return pick;
+}
+let busy=false;
+async function post(path,body){const r=await fetch(WORKER+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});if(r.status===429)throw new Error('busy');if(!r.ok)throw new Error('err');return r.json();}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+async function go(){
+  if(busy)return;const q=$('q').value.trim();if(!q)return;const u=UI[L];busy=true;$('ask').disabled=true;const out=$('out');
+  const st=m=>{out.innerHTML='<div class="status">'+esc(m)+'</div>';};
+  try{
+    st(u.s1);const k=await post('/keywords',{q});
+    st(u.s2);const ps=await search(k.keywords);
+    if(!ps.length){out.innerHTML='<div class="answer nf"><h2>'+esc(u.nf)+'</h2><p>'+esc(u.nfh)+'</p></div>';return;}
+    st(u.s3);
+    const a=await post('/answer',{q,language:k.language,passages:ps.map(p=>({ref:(SRC[p.src]||{}).title+', '+p.loc,text:p.text}))});
+    let h='';
+    if(a.found){h+='<div class="answer"><h2>'+esc(u.ans)+'</h2><p>'+esc(a.answer)+'</p></div>';}
+    else{h+='<div class="answer nf"><h2>'+esc(u.nf)+'</h2><p>'+esc(u.nfh)+'</p></div>';}
+    const show=a.found?ps.map((p,i)=>[p,i+1]).filter(x=>a.cites.includes(x[1])):ps.map((p,i)=>[p,i+1]).slice(0,3);
+    h+='<div class="src"><h2>'+esc(u.src)+'</h2>';
+    show.forEach(([p,n])=>{const s=SRC[p.src]||{title:p.src,ed:''};h+='<details class="card"><summary><span class="n">'+n+'</span><span class="ref">'+esc(s.title)+'<small>'+esc(s.ed)+' | '+esc(p.loc)+'</small></span></summary><div class="txt">'+esc(p.text)+'</div></details>';});
+    h+='</div>';out.innerHTML=h;
+  }catch(e){out.innerHTML='<div class="status">'+esc(e.message==='busy'?u.busy:u.err)+'</div>';}
+  finally{busy=false;$('ask').disabled=false;}
+}
+$('ask').onclick=go;
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))go();});
+fetch('sources.json').then(r=>r.json()).then(j=>{SRC=j;const ul=$('liblist');const seen=new Set();Object.values(j).forEach(s=>{if(seen.has(s.title))return;seen.add(s.title);const li=document.createElement('li');li.textContent=s.title+' ('+s.ed+')';ul.appendChild(li);});});
+ui();
+</script></body></html>
