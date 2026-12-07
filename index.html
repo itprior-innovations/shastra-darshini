@@ -237,17 +237,39 @@ h1{flex:1;min-width:0;font-size:18px}
 .fu .chips button{width:auto;min-height:44px;border-radius:22px;padding:8px 14px;font-size:15.5px;text-align:left}
 .fu .chips button:after{display:none}
 .retry{width:auto}
-.lt button,.lt button+button{border:0!important;flex:none!important;border-radius:22px!important;min-width:36px;padding:0 2px;font-size:16px;background:transparent}.lt button[aria-pressed=true]{background:#9a2a1822!important;color:var(--kum)}.lt{gap:2px}.hb{min-width:40px}h1{font-size:17.5px}</style></head><body>
+.lt button,.lt button+button{border:0!important;flex:none!important;border-radius:22px!important;min-width:36px;padding:0 2px;font-size:16px;background:transparent}.lt button[aria-pressed=true]{background:#9a2a1822!important;color:var(--kum)}.lt{gap:2px}.hb{min-width:40px}h1{font-size:17.5px}
+/* ui pass 5: compact sheet */
+.panel{left:auto;right:8px;top:calc(100% - 4px);width:min(310px,calc(100vw - 16px));border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 10px 28px #0003;max-height:72dvh;overflow:auto}
+#scrim{position:fixed;inset:0;z-index:4;background:#0000001f}
+.prow{display:flex;gap:6px;margin-bottom:10px}
+.act{flex:1;min-height:44px;border:1px solid var(--line);background:transparent;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.act[aria-expanded=true]{background:#9a2a1818;color:var(--kum)}
+#liblist{margin:0 0 10px;padding:0 0 0 18px;font-size:14px;max-height:26dvh;overflow:auto;color:var(--soft)}#liblist[hidden]{display:none}
+.panel .plab{font-size:13px;margin:2px 2px 6px;color:var(--soft);font-weight:600}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:8px}
+.seg button{flex:1;min-height:44px;border:0;background:transparent;font:inherit;font-size:16px;color:var(--soft);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--kum);color:#fff7e6}
+.sel{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;font:inherit;font-size:15px;color:var(--soft);padding:0 10px}
+#alang2{width:100%;min-height:44px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:transparent;font:inherit;font-size:15px;padding:0 10px;box-sizing:border-box}
+.panel .note{font-size:13px;margin-top:10px;padding-top:8px;line-height:1.45}
+.vmsg.rec,.vmsg.work,.vmsg.ok,.vmsg.err{padding:8px 14px;border-radius:12px;font-size:15px}
+.vmsg.hint{display:flex;align-items:center;gap:10px;padding:2px 14px 6px;font-size:14px;color:var(--soft);border:0;background:none;line-height:1.4}
+.vmsg.hint button{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--kum);color:var(--kum);background:transparent;border-radius:20px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+</style></head><body>
 <header>
 <div class="hrow"><div class="om" aria-hidden="true">ॐ</div><h1 id="t_title"></h1><div class="lt" role="group" aria-label="Language"><button data-l="te" aria-pressed="true">తె</button><button data-l="hi" aria-pressed="false">हि</button><button data-l="en" aria-pressed="false">EN</button></div><button class="hb" id="mus" type="button" aria-pressed="false" aria-label="Music" title="Music"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button><button class="hb" id="gear" type="button" aria-label="More" title="More" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg></button><button id="newc" type="button" hidden aria-hidden="true"></button></div>
 <div class="panel" id="panel" hidden>
-<button class="clear wide" id="clr" type="button">Clear</button>
-<div class="alang"><label for="alang" id="t_al">Answer language</label><select id="alang"><option value="">Same as my question</option><option value="Telugu">తెలుగు Telugu</option><option value="Hindi">हिन्दी Hindi</option><option value="English">English</option><option value="Tamil">தமிழ் Tamil</option><option value="Kannada">ಕನ್ನಡ Kannada</option><option value="Malayalam">മലയാളം Malayalam</option><option value="Marathi">मराठी Marathi</option><option value="Bengali">বাংলা Bengali</option><option value="Gujarati">ગુજરાતી Gujarati</option><option value="Punjabi">ਪੰਜਾਬੀ Punjabi</option><option value="Odia">ଓଡ଼ିଆ Odia</option><option value="Urdu">اردو Urdu</option><option value="Nepali">नेपाली Nepali</option><option value="Spanish">Español Spanish</option><option value="French">Français French</option><option value="German">Deutsch German</option><option value="Portuguese">Português Portuguese</option><option value="Italian">Italiano Italian</option><option value="Russian">Русский Russian</option><option value="Arabic">العربية Arabic</option><option value="Indonesian">Bahasa Indonesia Indonesian</option><option value="Japanese">日本語 Japanese</option><option value="Korean">한국어 Korean</option><option value="Chinese">中文 Chinese</option><option value="__other">Any other language (type its name)</option></select></div><input id="alang2" type="text" maxlength="30" placeholder="e.g. Swahili, Tagalog, Sinhala, Tibetan, Welsh" style="display:none;width:100%;min-height:44px;padding:0 10px;margin:0 0 8px;border:1.5px solid var(--gold);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;border-radius:4px">
+<div class="prow"><button class="act" id="clr" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="clrl">Clear</span></button><button class="act" id="libb" type="button" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10"/></svg><span id="t_lib">Texts</span></button></div>
+<ul id="liblist" hidden></ul>
+<div class="plab" id="t_al">Answer language</div>
+<div class="seg" id="altabs"><button type="button" data-v="" aria-pressed="true">Auto</button><button type="button" data-v="Telugu" aria-pressed="false">తె</button><button type="button" data-v="Hindi" aria-pressed="false">हि</button><button type="button" data-v="English" aria-pressed="false">EN</button></div>
+<select id="alang" class="sel" aria-label="Answer language"><option value="">Same as my question</option><option value="Telugu">తెలుగు Telugu</option><option value="Hindi">हिन्दी Hindi</option><option value="English">English</option><option value="Tamil">தமிழ் Tamil</option><option value="Kannada">ಕನ್ನಡ Kannada</option><option value="Malayalam">മലയാളം Malayalam</option><option value="Marathi">मराठी Marathi</option><option value="Bengali">বাংলা Bengali</option><option value="Gujarati">ગુજરાતી Gujarati</option><option value="Punjabi">ਪੰਜਾਬੀ Punjabi</option><option value="Odia">ଓଡ଼ିଆ Odia</option><option value="Urdu">اردو Urdu</option><option value="Nepali">नेपाली Nepali</option><option value="Spanish">Español Spanish</option><option value="French">Français French</option><option value="German">Deutsch German</option><option value="Portuguese">Português Portuguese</option><option value="Italian">Italiano Italian</option><option value="Russian">Русский Russian</option><option value="Arabic">العربية Arabic</option><option value="Indonesian">Bahasa Indonesia Indonesian</option><option value="Japanese">日本語 Japanese</option><option value="Korean">한국어 Korean</option><option value="Chinese">中文 Chinese</option><option value="__other">Any other language (type its name)</option></select><input id="alang2" type="text" maxlength="30" placeholder="e.g. Swahili, Tagalog, Sinhala, Tibetan, Welsh" style="display:none">
 <div class="bgmrow" hidden><button id="bgm" type="button" aria-pressed="false"></button></div>
-<details class="lib"><summary id="t_lib">Which texts this reads</summary><ul id="liblist"></ul></details>
 <div class="note" id="t_note"></div>
 </div>
 </header>
+<div id="scrim" hidden></div>
 <main id="chat" class="empty" aria-live="polite">
 <section class="hero" id="welcome"><p class="sub" id="t_sub"></p><button class="hmic" id="hmic" type="button" aria-label="Speak"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><div class="hml" id="t_hm"></div><div class="ex" id="t_ex"></div><div class="chips plist" id="chips"></div></section>
 <div id="out" hidden></div><label class="q" for="q" id="t_label" hidden></label><details class="more" id="more" hidden><summary id="t_more"></summary></details>
@@ -277,11 +299,11 @@ en:{title:'Shastra Darshini',sub:'Ask about dharma. Answers come only from the s
  nf:'The answer to this was not found in the texts we have.',nfh:'Try different words or ask more plainly. The passages below are the closest ones but do not answer it.',busy:'The service is busy right now. Try again in a little while.',err:'Something went wrong. Try again.',
  note:'Answers are written by a machine from passages of old public-domain English translations. Scanned books can contain errors, and chapter labels are approximate. For important decisions, ask a learned person.'}
 };
-let L='te';const PL={te:'భాష',hi:'भाषा',en:'Language'};const AC={te:{cp:'కాపీ',cd:'కాపీ అయింది',sh:'షేర్',rt:'మళ్ళీ ప్రయత్నించండి'},hi:{cp:'कॉपी',cd:'कॉपी हुआ',sh:'शेयर',rt:'फिर कोशिश करें'},en:{cp:'Copy',cd:'Copied',sh:'Share',rt:'Try again'}};
+let L='te';const LS={te:'గ్రంథాలు',hi:'ग्रंथ',en:'Texts'};const BL={te:'ఈ సైట్‌కి మైక్ అనుమతి లేదు. అడ్రస్ బార్‌లో తాళం గుర్తు నొక్కి మైక్ అనుమతించండి.',hi:'इस साइट के लिए माइक बंद है। पता-पट्टी में ताले का निशान दबाकर माइक अनुमति दें।',en:'Mic is off for this site. Tap the lock icon in the address bar and allow Microphone.'};const TY={te:'టైప్ చేయండి',hi:'टाइप करें',en:'Type instead'};const PL={te:'భాష',hi:'भाषा',en:'Language'};const AC={te:{cp:'కాపీ',cd:'కాపీ అయింది',sh:'షేర్',rt:'మళ్ళీ ప్రయత్నించండి'},hi:{cp:'कॉपी',cd:'कॉपी हुआ',sh:'शेयर',rt:'फिर कोशिश करें'},en:{cp:'Copy',cd:'Copied',sh:'Share',rt:'Try again'}};
 const $=id=>document.getElementById(id);
 let SRC={};
 const MORE={te:'మరిన్ని ఎంపికలు',hi:'और विकल्प',en:'More options'};
-function ui(){const u=UI[L];document.documentElement.lang=L;$('t_title').textContent=u.title;$('t_sub').textContent=u.sub;$('t_label').textContent=u.label;$('ask').textContent=u.ask;$('clr').textContent=u.clear;$('t_ex').textContent=u.ex;$('mus').title=$('mus').getAttribute('aria-label');$('t_fine').textContent=u.fine;$('t_lib').textContent=u.lib;$('t_more').textContent=MORE[L];$('q').placeholder=u.ph;if(typeof vlabels==='function')try{vlabels();}catch(e){}$('t_note').textContent=u.note;document.title=u.title+' | Shastra Darshini';
+function ui(){const u=UI[L];document.documentElement.lang=L;$('t_title').textContent=u.title;$('t_sub').textContent=u.sub;$('t_label').textContent=u.label;$('ask').textContent=u.ask;$('clrl').textContent=u.clear;$('t_ex').textContent=u.ex;$('mus').title=$('mus').getAttribute('aria-label');$('t_fine').textContent=u.fine;$('t_lib').textContent=LS[L];$('t_more').textContent=MORE[L];$('q').placeholder=u.ph;if(typeof vlabels==='function')try{vlabels();}catch(e){}$('t_note').textContent=u.note;document.title=u.title+' | Shastra Darshini';
  $('chips').innerHTML='';u.chips.slice(0,3).forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{$('q').value=c;go();};$('chips').appendChild(b);});
  document.querySelectorAll('.lt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));}
 document.querySelectorAll('.lt button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('sd-lang',L)}catch(e){};ui();});
@@ -365,9 +387,9 @@ function done(t){if(t){$('q').value=t;fit();setV('ok',VT[L].chk);$('ask').classL
 $('q').addEventListener('input',()=>$('ask').classList.remove('pulse'));
 async function startRec(){
   let st;
-  try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});}catch(e){rec=null;vlabels();setV('err',VT[L].blocked);return;}
+  try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});}catch(e){rec=null;vlabels();showBlocked();return;}
   const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
-  if(!mt){st.getTracks().forEach(t=>t.stop());rec=null;vlabels();setV('err',VT[L].blocked);return;}
+  if(!mt){st.getTracks().forEach(t=>t.stop());rec=null;vlabels();showBlocked();return;}
   const mr=new MediaRecorder(st,{mimeType:mt});const ch=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data);};
   let heard=false,quiet=0,t0=Date.now(),timer=null,ac=null;
   try{ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaStreamSource(st);const an=ac.createAnalyser();an.fftSize=1024;src.connect(an);const buf=new Uint8Array(an.fftSize);
@@ -383,7 +405,7 @@ async function startRec(){
 }
 $('mic').onclick=()=>{
   if(rec){rec.stop();return;}
-  if(!navigator.mediaDevices||!window.MediaRecorder){setV('err',VT[L].blocked);return;}
+  if(!navigator.mediaDevices||!window.MediaRecorder){showBlocked();return;}
   rec={stop:()=>{}};vlabels();setV('work',VT[L].start);startRec();
 };
 function speak(text){
@@ -439,4 +461,15 @@ $('bgm').onclick=()=>{
 function duck(on){if(bgA)bgA.volume=on?0.06:0.35;}$('mus').onclick=()=>$('bgm').click();$('hmic').onclick=()=>$('mic').click();
 document.querySelectorAll('.lt button').forEach(b=>b.addEventListener('click',()=>setTimeout(bgLabel,0)));bgLabel();
 bgLabel();
+
+function showBlocked(){const p=$('vmsg');p.className='vmsg hint';p.innerHTML='<span></span><button type="button"></button>';p.firstChild.textContent=BL[L];p.lastChild.textContent=TY[L];p.lastChild.onclick=()=>{setV('');$('q').focus();};}
+$('q').addEventListener('input',()=>{if($('vmsg').classList.contains('hint'))setV('');});
+function closePanel(){$('panel').hidden=true;$('scrim').hidden=true;$('gear').setAttribute('aria-expanded','false');}
+$('gear').addEventListener('click',()=>{$('scrim').hidden=$('panel').hidden;});
+$('scrim').onclick=closePanel;$('clr').addEventListener('click',closePanel);
+$('libb').onclick=()=>{const u=$('liblist');u.hidden=!u.hidden;$('libb').setAttribute('aria-expanded',!u.hidden);};
+function syncTabs(){const v=$('alang').value;document.querySelectorAll('#altabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));}
+document.querySelectorAll('#altabs button').forEach(b=>b.onclick=()=>{$('alang').value=b.dataset.v;$('alang').dispatchEvent(new Event('change'));syncTabs();});
+$('alang').addEventListener('change',syncTabs);syncTabs();
+try{const pp=new URLSearchParams(location.search);if(pp.get('menu')==='1')$('gear').click();if(pp.get('hint')==='1')showBlocked();if(pp.get('lib')==='1')$('libb').click();}catch(e){}
 </script></body></html>
