@@ -478,9 +478,9 @@ function hdraw(){const a=hget(),f=($('hq').value||'').toLowerCase();$('histw').h
 $('hq').oninput=hdraw;$('gear').addEventListener('click',()=>{if(!$('panel').hidden)hdraw();});
 
 const IMGL={te:'చిత్రం',hi:'चित्र',en:'Image'};
-function wrapT(c,t,w){const out=[];t.split(/\n+/).forEach(p=>{let l='';p.split(/\s+/).forEach(x=>{const n=l?l+' '+x:x;if(c.measureText(n).width>w&&l){out.push(l);l=x;}else l=n;});out.push(l);out.push('');});return out;}
+function wrapT(c,t,w){const out=[];t.split(/\n+/).forEach(p=>{let l='';p.split(/\s+/).forEach(x=>{const n=l?l+' '+x:x;if(c.measureText(n).width>w&&l){out.push(l);l=x;}else l=n;});out.push(l);out.push('');});while(out.length&&out[out.length-1]==='')out.pop();return out;}
 async function cardShare(q,ans,names){
-  const W=1080,M=70,tx=ans.replace(/\[\d+\]/g,'').replace(/\s+/g,' ').trim();
+  const W=1080,M=70,tx=ans.replace(/\s*\[\d+\]/g,'').replace(/[ \t]+/g,' ').trim();
   const cv=document.createElement('canvas'),c=cv.getContext('2d');cv.width=W;cv.height=2000;
   const F='"Noto Serif","Noto Serif Telugu","Noto Serif Devanagari",Georgia,serif';
   c.font='38px '+F;let lines=wrapT(c,tx,W-2*M);let max=24;if(lines.length>max){lines=lines.slice(0,max);lines[max-1]=lines[max-1].replace(/\s*$/,'')+'...';}
