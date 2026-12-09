@@ -346,7 +346,7 @@ async function go(){
     st(u.s3);
     const a=await post('/answer',{q,language:(AL()||k.language),life:!!k.life,passages:ps.map(p=>({ref:(SRC[p.src]||{}).title+', '+p.loc,text:p.text}))});
     let h='';const c=CL[L];
-    if(a.found||a.life){lastLang=(AL()||k.language);lastAns=a.answer;h+='<div class="answer">'+a.answer.split(/\n\s*\n|\\n\\n/).filter(x=>x.trim()).map(x=>'<p>'+esc(x.trim())+'</p>').join('')+(a.partial?'<p class="partial">'+esc(CL[L].pa)+' '+esc(a.partial)+'</p>':'')+'</div><div class="acts2"><button class="ib lis" type="button">'+ISP+'<span></span></button><button class="ib cpy" type="button">'+ICP+'<span>'+esc(AC[L].cp)+'</span></button>'+(navigator.share?'<button class="ib shr" type="button">'+ISH+'<span>'+esc(AC[L].sh)+'</span></button>':'')+'</div>';
+    if(a.found||a.life){lastLang=(AL()||k.language);lastAns=a.answer;h+='<div class="answer">'+a.answer.split(/\n\s*\n|\\n\\n/).filter(x=>x.trim()).map(x=>'<p>'+esc(x.trim())+'</p>').join('')+(a.partial?'<p class="partial">'+esc(CL[L].pa)+' '+esc(a.partial)+'</p>':'')+'</div><div class="acts2"><button class="ib lis" type="button">'+ISP+'<span></span></button><button class="ib cpy" type="button">'+ICP+'<span>'+esc(AC[L].cp)+'</span></button>'+'<button class="ib img" type="button">'+ICP+'<span>'+esc(IMGL[L])+'</span></button>'+(navigator.share?'<button class="ib shr" type="button">'+ISH+'<span>'+esc(AC[L].sh)+'</span></button>':'')+'</div>';
       if(a.practical&&a.practical.length){h+='<div class="practical"><h3>'+esc(c.pr)+'</h3><ol>'+a.practical.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><small>'+esc(c.prn)+'</small></div>';}
       if(a.followups&&a.followups.length){h+='<div class="fu"><h3>'+esc(c.fu)+'</h3><div class="chips fuc">'+a.followups.map((f,i)=>'<button type="button" data-i="'+i+'">'+esc(f)+'</button>').join('')+'</div></div>';}
       if(a.modern){h+='<details class="fold"><summary>'+esc(c.mod)+'</summary><div class="fb"><p style="margin:0">'+esc(a.modern)+'</p><small style="display:block;color:var(--soft);margin-top:6px">'+esc(c.modn)+'</small></div></details>';}}
@@ -357,7 +357,7 @@ async function go(){
     show.forEach(([p,n])=>{const s=SRC[p.src]||{title:p.src,ed:''};h+='<details class="card"><summary><span class="n">'+n+'</span><span class="ref">'+esc(s.title)+'<small>'+esc(s.ed)+' | '+esc(p.loc)+'</small></span></summary><div class="txt">'+esc(p.text)+'</div></details>';});
     h+='</div></details>';
     out.innerHTML=h;setV('');
-    scrollB(out);if(a.found)loadVideos(q,k.keywords,(AL()||k.language),out);const fus=a.followups||[];const fb=out.querySelector('.fuc');if(fb)fb.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value=fus[+b.dataset.i];skipC=true;go();});const al=out.querySelector('.lis'),ans=a.answer,lg=(AL()||k.language);if(al){al.onclick=()=>{lastLang=lg;speak(ans);};vlabels();}const cb=out.querySelector('.cpy');if(cb)cb.onclick=async()=>{try{await navigator.clipboard.writeText(ans+'\n\n'+location.href.split('?')[0]);const s=cb.querySelector('span');s.textContent=AC[L].cd;setTimeout(()=>s.textContent=AC[L].cp,1500);}catch(e){}};const sb=out.querySelector('.shr');if(sb)sb.onclick=()=>{try{navigator.share({text:ans,url:location.href.split('?')[0]});}catch(e){}};
+    scrollB(out);if(a.found)loadVideos(q,k.keywords,(AL()||k.language),out);const fus=a.followups||[];const fb=out.querySelector('.fuc');if(fb)fb.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value=fus[+b.dataset.i];skipC=true;go();});const al=out.querySelector('.lis'),ans=a.answer,lg=(AL()||k.language);if(al){al.onclick=()=>{lastLang=lg;speak(ans);};vlabels();}const cb=out.querySelector('.cpy');if(cb)cb.onclick=async()=>{try{await navigator.clipboard.writeText(ans+'\n\n'+location.href.split('?')[0]);const s=cb.querySelector('span');s.textContent=AC[L].cd;setTimeout(()=>s.textContent=AC[L].cp,1500);}catch(e){}};const ib=out.querySelector('.img');if(ib)ib.onclick=()=>cardShare(q,ans,names);const sb=out.querySelector('.shr');if(sb)sb.onclick=()=>{try{navigator.share({text:ans,url:location.href.split('?')[0]});}catch(e){}};
   }catch(e){if(stopped||e.name==='AbortError'){cur.innerHTML='<div class="status">'+esc(STD[L])+'</div><button class="retry" type="button">'+esc(AC[L].rt)+'</button>';const rb0=cur.querySelector('.retry');if(rb0)rb0.onclick=()=>{$('q').value=q;redo=true;cur.parentNode.remove();skipC=true;go();};return;}cur.innerHTML='<div class="status">'+esc(e.message==='busy'?u.busy:u.err)+(location.search.includes('debug=1')?' ['+esc(String(e.message)+' '+String(e.stack||'').slice(0,300))+']':'')+'</div><button class="retry" type="button">'+esc(AC[L].rt)+'</button>';const rb=cur.querySelector('.retry');if(rb)rb.onclick=()=>{$('q').value=q;redo=true;cur.parentNode.remove();skipC=true;go();};}
   finally{busy=false;updAsk();}
 }
@@ -476,6 +476,27 @@ function hget(){try{return JSON.parse(localStorage.getItem(HK)||'[]');}catch(e){
 function hadd(q){try{let a=hget().filter(x=>x!==q);a.unshift(q);localStorage.setItem(HK,JSON.stringify(a.slice(0,30)));}catch(e){}}
 function hdraw(){const a=hget(),f=($('hq').value||'').toLowerCase();$('histw').hidden=!a.length;$('t_hist').textContent=HT[L];$('hq').placeholder=HS[L];const ul=$('hist');ul.innerHTML='';a.filter(x=>x.toLowerCase().includes(f)).slice(0,12).forEach(x=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>{closePanel();$('q').value=x;skipC=true;go();};li.appendChild(b);ul.appendChild(li);});}
 $('hq').oninput=hdraw;$('gear').addEventListener('click',()=>{if(!$('panel').hidden)hdraw();});
+
+const IMGL={te:'చిత్రం',hi:'चित्र',en:'Image'};
+function wrapT(c,t,w){const out=[];t.split(/\n+/).forEach(p=>{let l='';p.split(/\s+/).forEach(x=>{const n=l?l+' '+x:x;if(c.measureText(n).width>w&&l){out.push(l);l=x;}else l=n;});out.push(l);out.push('');});return out;}
+async function cardShare(q,ans,names){
+  const W=1080,M=70,tx=ans.replace(/\[\d+\]/g,'').replace(/\s+/g,' ').trim();
+  const cv=document.createElement('canvas'),c=cv.getContext('2d');cv.width=W;cv.height=2000;
+  const F='"Noto Serif","Noto Serif Telugu","Noto Serif Devanagari",Georgia,serif';
+  c.font='38px '+F;let lines=wrapT(c,tx,W-2*M);let max=24;if(lines.length>max){lines=lines.slice(0,max);lines[max-1]=lines[max-1].replace(/\s*$/,'')+'...';}
+  c.font='italic 34px '+F;const ql=wrapT(c,q,W-2*M).slice(0,3);
+  const H=Math.min(2000,260+ql.length*48+lines.length*54+150);cv.height=H;
+  c.fillStyle='#f6ecd6';c.fillRect(0,0,W,H);c.fillStyle='#8f2a1d';c.fillRect(0,0,W,16);
+  c.fillStyle='#8f2a1d';c.font='bold 40px '+F;c.fillText('Shastra Darshini',M,90);
+  let y=150;c.fillStyle='#6b5a44';c.font='italic 34px '+F;ql.forEach(l=>{c.fillText(l,M,y);y+=48;});
+  y+=20;c.fillStyle='#2b2118';c.font='38px '+F;lines.forEach(l=>{c.fillText(l,M,y);y+=54;});
+  c.fillStyle='#6b5a44';c.font='28px '+F;c.fillText((names&&names.length?names.join(', ')+'  |  ':'')+'machine-written from old public-domain translations',M,H-70,W-2*M);
+  c.fillText('itprior-innovations.github.io/shastra-darshini',M,H-28);
+  const bl=await new Promise(r=>cv.toBlob(r,'image/png'));if(!bl)return;
+  const f=new File([bl],'shastra-darshini.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='shastra-darshini.png';document.body.appendChild(a);a.click();a.remove();
+}
 $('scrim').onclick=closePanel;$('clr').addEventListener('click',closePanel);
 $('libb').onclick=()=>{const u=$('liblist');u.hidden=!u.hidden;$('libb').setAttribute('aria-expanded',!u.hidden);};
 function syncTabs(){const v=$('alang').value;document.querySelectorAll('#altabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));}
