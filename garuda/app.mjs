@@ -36,7 +36,10 @@ try {
       const article = el('article', '', 'passage');
       const quote = el('blockquote', p.quote);
       quote.lang = 'sa';
-      article.append(el('h4', p.ref), el('small', `${kinds[p.kind]} · ${p.speaker}${p.excerpt ? ' · శ్లోకంలో కొంత భాగం' : ''}`), quote, sourceLink(p.source, 'సంచికలో చూడండి ↗'));
+      const meta = [kinds[p.kind]];
+      if (p.speaker && !kinds[p.kind].includes(p.speaker)) meta.push(p.speaker);
+      if (p.excerpt) meta.push('శ్లోకంలో కొంత భాగం');
+      article.append(el('h4', p.ref), el('small', meta.join(' · ')), quote, sourceLink(p.source, 'సంచికలో చూడండి ↗'));
       root.append(article);
     }
   };
